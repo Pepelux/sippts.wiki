@@ -1,4 +1,4 @@
-Sipcrack is a remote password cracker. Sipcrack uses multithread and using a wordlist can test passwords for several users in IP and port ranges.
+Sipcrack is a remote password cracker. Sipcrack uses multithread and using a wordlist can test passwords for several users in different IPs and port ranges.
 
 # Features #
 Sipcrack allows us to:
@@ -9,6 +9,8 @@ Sipcrack allows us to:
   * Try UDP and TCP at the same time.
   * Resume a previous session.
   * Analyze responses using verbose mode.
+  * Allow us to customize the UserAgent.
+  * It uses multithread to run faster.
 
 # Usage #
 ```
@@ -25,7 +27,7 @@ Usage: perl sipcrack.pl -h <host> -w wordlist [options]
 -d  <integer>    = Destination number (default: 100)
 -r  <integer>    = Remote port (default: 5060)
 -p  <string>     = Prefix (for extensions)
--proto  <string>  = Protocol (UDP or TCP - By default: UDP)
+-proto <string>  = Protocol (UDP or TCP - By default: UDP)
 -ip <string>     = Source IP (by default it is the same as host)
 -resume          = Resume last session
 -w               = Wordlist
@@ -33,12 +35,12 @@ Usage: perl sipcrack.pl -h <host> -w wordlist [options]
 -vv              = More verbose (more detailed trace)
 ```
 
-  * Try to crack extensions from 100 to 1000 on 192.168.0.1 port 5060
+  * Try to crack extensions from 100 to 1000 on 192.168.0.1 port 5060.
 ```
 perl sipcrack.pl -h 192.168.0.1 -w wordlist
 ```
 
-  * Try to crack extensions from user100 to user200 on 192.168.0.0 network
+  * Try to crack extensions from user100 to user200 on 192.168.0.0 network.
 ```
 perl sipcrack.pl -h 192.168.0.0/24 -e 100-200 -p user -w wordlist
 ```
