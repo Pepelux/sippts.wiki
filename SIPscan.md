@@ -1,18 +1,24 @@
 Sipscan is a very fast scanner for SIP services over UDP. It uses multithread and can scan large ranges of networks.
 
 # Features #
-Sipscan works sending and waiting well formed SIP packages. For example, Nmap is a great tool for network's scanning, but over UDP is better and quicker sending well formed packages and waiting for valid responses.
+Sipscan works sending and waiting well-formed SIP packages. For example, Nmap is a great tool for scanning networks, but over UDP it is better and faster to send well-formed SIP packages and wait valid responses.
 
-Sipscan by default try to connect over UDP protocol. If the connection fails then will try it over TCP. Also you can force to use only UDP or TCP.
+Sipscan tries, by default, to connect over the UDP protocol. If the connection fails, it will try over TCP. You can also force to use only over UDP or TCP.
 
 Sipscan allows us to:
-  * Identify SIP servers and devices.
+  * Identify PBX servers and SIP devices (SIP proxy, PBX, phone, gateway, etc).
   * Connect over UDP or TCP protocol.
-  * Try UDP and TCP at the same time.
-  * Use different methods like as REGISTER, INVITE or OPTIONS.
-  * Scan for a server target or large ranges of network.
-  * Scan for large ranges of ports.
+  * Test over UDP and TCP at the same time.
+  * Use different methods like REGISTER, INVITE or OPTIONS.
+  * Scan large ranges of networks.
+  * Scan large ranges of ports.
   * Analyze responses using verbose mode.
+  * Check if there is a web panel.
+  * Get all the phones on a network to ring at the same time (using INVITE as method).
+  * Allow us to customize the UserAgent.
+  * It is possible to save all operations into a database.
+  * It is possible to run it in silent mode.
+  * It uses multithread to run faster.
 
 # Usage #
 ```
@@ -29,27 +35,42 @@ Usage: perl sipscan.pl -h <host> [options]
 -s  <integer>    = Source number (CallerID) (default: 100)
 -d  <integer>    = Destination number (default: 100)
 -r  <integer>    = Remote port (default: 5060)
--proto  <string>  = Protocol (UDP or TCP - By default: UDP)
+-proto <string>  = Protocol (UDP or TCP - By default: UDP)
 -ip <string>     = Source IP (by default it is the same as host)
+-ua <string>     = Customize the UserAgent
+-nolog           = Don't show anything on the console
+-db              = Save results into database (sippts.db)
 -v               = Verbose (trace information)
 -vv              = More verbose (more detailed trace)
 ```
 
-  * To search SIP services on 192.168.0.1 port 5060 (using OPTIONS method)
+  * To search SIP services on a simple IP address, for example 192.168.0.1 port 5060 (using OPTIONS method)
 ```
-$perl sipscan.pl -h 192.168.0.1
+$ perl sipscan.pl -h 192.168.0.1
 ```
   * To search SIP services on 192.168.0.0 network (over TCP connection)
 ```
-$perl sipscan.pl -h 192.168.0.0/24 -t tcp
+$ perl sipscan.pl -h 192.168.0.0/24 -t tcp
 ```
   * To search a large range of SIP services (using REGISTER method)
 ```
-$perl sipscan.pl -h 192.168.0.1-192.168.254.254 -m REGISTER
+$ perl sipscan.pl -h 192.168.0.1-192.168.254.254 -m REGISTER
 ```
   * To search a large network range of SIP services on a large port range (using INVITE method)
 ```
-$perl sipscan.pl -h 192.168.0.1-192.168.254.254 -r 5060-5090 -m INVITE
+$ perl sipscan.pl -h 192.168.0.1-192.168.254.254 -r 5060-5090 -m INVITE
+```
+  * If you want to save all operations into a database, you can use -db parameter
+```
+$ perl sipscan.pl -h 192.168.0.1 -db
+```
+  * Also you can run it in silent mode
+```
+$ perl sipscan.pl -h 192.168.0.1 -db -nolog
+```
+  * Maybe 'pplsip' is a known UserAgent and the system automatically blocks the SIP messages. You can change it wuth a -ua parameter
+```
+$ perl sipscan.pl -h 192.168.0.1-192.168.254.254 -ua myUserAgent
 ```
 
 # Example #
