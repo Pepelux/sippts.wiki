@@ -4,10 +4,16 @@ Sipexten identifies extensions on a SIP server. Sipexten uses multithread and ca
 Sipexten allows us to:
 
   * Identify extensions on a SIP server.
-  * Scan for large ranges of extensions.
+  * Scan large ranges of networks.
+  * Scan large ranges of extensions.
   * Connect over UDP or TCP protocol.
   * Try UDP and TCP at the same time.
+  * It tells you if the extension line requires authentication or not.
   * Analyze responses using verbose mode.
+  * Allow us to customize the UserAgent.
+  * It is possible to save all operations into a database.
+  * It is possible to run it in silent mode.
+  * It uses multithread to run faster.
 
 # Usage #
 ```
@@ -24,19 +30,34 @@ Usage: perl sipexten.pl -h <host> [options]
 -d  <integer>    = Destination number (default: 100)
 -r  <integer>    = Remote port (default: 5060)
 -p  <string>     = Prefix (for extensions)
--proto  <string>  = Protocol (UDP or TCP - By default: UDP)
+-proto <string>  = Protocol (UDP or TCP - By default: UDP)
 -ip <string>     = Source IP (by default it is the same as host)
+-ua <string>     = Customize the UserAgent
+-db              = Save results into database (sippts.db)
+-nolog           = Don't show anything on the console
 -v               = Verbose (trace information)
 -vv              = More verbose (more detailed trace)
 ```
 
-  * Search for extension range on a specific server
+  * Search for extension range on a specific server.
 ```
-$perl sipexten.pl -h 192.168.0.1 -e 100-200
+$ perl sipexten.pl -h 192.168.0.1 -e 100-200
 ```
-  * Search extensions from 100 to 2000 on a network range with destination port between 5060 and 5080
+  * Search extensions from 100 to 2000 on a network range with destination port between 5060 and 5080.
 ```
-$perl sipexten.pl -h 192.168.0.0/24 -e 100-2000 -r 5060-5080
+$ perl sipexten.pl -h 192.168.0.0/24 -e 100-2000 -r 5060-5080
+```
+  * If you want to save all operations into a database, you can use -db parameter
+```
+$ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -db
+```
+  * Also you can run it in silent mode
+```
+$ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -db -nolog
+```
+  * Maybe 'pplsip' is a known UserAgent and the system automatically blocks the SIP messages. You can change it wuth a -ua parameter
+```
+$ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -ua myUserAgent
 ```
 
 # Example #
