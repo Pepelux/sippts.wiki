@@ -44,31 +44,31 @@ Usage: perl sipscan.pl -h <host> [options]
 -vv              = More verbose (more detailed trace)
 ```
 
-  * To search SIP services on a simple IP address, for example 192.168.0.1 port 5060 (using OPTIONS method)
+  * To search SIP services on a simple IP address, for example 192.168.0.1 port 5060 (using OPTIONS method).
 ```
 $ perl sipscan.pl -h 192.168.0.1
 ```
-  * To search SIP services on 192.168.0.0 network (over TCP connection)
+  * To search SIP services on 192.168.0.0 network (over TCP connection).
 ```
 $ perl sipscan.pl -h 192.168.0.0/24 -t tcp
 ```
-  * To search a large range of SIP services (using REGISTER method)
+  * To search a large range of SIP services (using REGISTER method).
 ```
 $ perl sipscan.pl -h 192.168.0.1-192.168.254.254 -m REGISTER
 ```
-  * To search a large network range of SIP services on a large port range (using INVITE method)
+  * To search a large network range of SIP services on a large port range (using INVITE method).
 ```
 $ perl sipscan.pl -h 192.168.0.1-192.168.254.254 -r 5060-5090 -m INVITE
 ```
-  * If you want to save all operations into a database, you can use -db parameter
+  * If you want to save all operations into a database, you can use -db parameter.
 ```
 $ perl sipscan.pl -h 192.168.0.1 -db
 ```
-  * Also you can run it in silent mode
+  * Also you can run it in silent mode.
 ```
 $ perl sipscan.pl -h 192.168.0.1 -db -nolog
 ```
-  * Maybe 'pplsip' is a known UserAgent and the system automatically blocks the SIP messages. You can change it wuth a -ua parameter
+  * Maybe 'pplsip' is a known UserAgent and the system automatically blocks the SIP messages. You can change it with a -ua parameter.
 ```
 $ perl sipscan.pl -h 192.168.0.1-192.168.254.254 -ua myUserAgent
 ```
