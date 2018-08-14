@@ -47,15 +47,15 @@ $ perl sipexten.pl -h 192.168.0.1 -e 100-200
 ```
 $ perl sipexten.pl -h 192.168.0.0/24 -e 100-2000 -r 5060-5080
 ```
-  * If you want to save all operations into a database, you can use -db parameter
+  * If you want to save all operations into a database, you can use -db parameter.
 ```
 $ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -db
 ```
-  * Also you can run it in silent mode
+  * Also you can run it in silent mode.
 ```
 $ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -db -nolog
 ```
-  * Maybe 'pplsip' is a known UserAgent and the system automatically blocks the SIP messages. You can change it wuth a -ua parameter
+  * Maybe 'pplsip' is a known UserAgent and the system automatically blocks the SIP messages. You can change it with a -ua parameter.
 ```
 $ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -ua myUserAgent
 ```
