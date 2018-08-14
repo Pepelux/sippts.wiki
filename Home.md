@@ -38,12 +38,6 @@ Simple sniffer for SIP protocol that allows us to filter by SIP method type.
 
 [Click here to read more about SIPsniff](https://github.com/Pepelux/sippts/wiki/SIPsniff)
 
-**_Sipbye_**
-
-Send BYE message to end a call.
-
-[Click here to read more about SIPbye](https://github.com/Pepelux/sippts/wiki/SIPbye)
-
 **_Sipspy_**
 
 Simple sip server that show us digest auth requests and responses.
