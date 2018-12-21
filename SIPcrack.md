@@ -1,4 +1,4 @@
-Sipcrack is a remote password cracker. Sipcrack uses multithread and using a wordlist can test passwords for several users in different IPs and port ranges.
+Sipcrack is a remote password cracker. Sipcrack can test passwords for several users in different IPs and port ranges.
 
 # Features #
 Sipcrack allows us to:
@@ -10,7 +10,6 @@ Sipcrack allows us to:
   * Resume a previous session.
   * Analyze responses using verbose mode.
   * Allow us to customize the UserAgent.
-  * It uses multithread to run faster.
 
 # Usage #
 ```
