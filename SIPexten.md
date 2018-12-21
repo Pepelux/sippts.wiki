@@ -1,4 +1,4 @@
-Sipexten identifies extensions on a SIP server. Sipexten uses multithread and can check large network and port ranges.
+Sipexten identifies extensions on a SIP server. Sipexten can check large network and port ranges.
 
 # Features #
 Sipexten allows us to:
@@ -13,7 +13,6 @@ Sipexten allows us to:
   * Allow us to customize the UserAgent.
   * It is possible to save all operations into a database.
   * It is possible to run it in silent mode.
-  * It uses multithread to run faster.
 
 # Usage #
 ```
