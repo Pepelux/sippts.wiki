@@ -42,11 +42,13 @@ Usage: perl sipdigestleak.pl -h <host> [options]
 -p  <integer>    = Remote port (default: 5060)
 -ip <string>     = Source IP (default: local IP address)
 -ua <string>     = Customize the UserAgent
+-sd <filename>   = Save data in a format SIPDump file
 -v               = Verbose (trace information)
  
 == Examples ==
 $ perl sipdigestleak.pl -h 192.168.0.1
 $ perl sipdigestleak.pl -h 192.168.0.1 -p 5080 -v
+\$ perl $0 -h 192.168.0.1 -sd data.txt
 ```
 
 # Example #
