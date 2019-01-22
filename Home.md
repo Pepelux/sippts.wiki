@@ -43,3 +43,9 @@ Simple sniffer for SIP protocol that allows us to filter by SIP method type.
 Simple sip server that show us digest auth requests and responses.
 
 [Click here to read more about SIPspy](https://github.com/Pepelux/sippts/wiki/SIPspy)
+
+**_SipDigestLeak_**
+
+SipDigestLeak exploits the vulnerability discovered by Sandro Gauci that affects a large number of hardware and software devices.
+
+[Click here to read more about SIPDigestLeak](https://github.com/Pepelux/sippts/wiki/SIPDigestLeak)
