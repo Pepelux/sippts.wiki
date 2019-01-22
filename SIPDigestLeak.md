@@ -38,6 +38,7 @@ Usage: perl sipdigestleak.pl -h <host> [options]
  
 == Options ==
 -f  <string>     = From user (default: 100)
+-fn <string>     = From name (default blank)
 -t  <string>     = To user (default: 100)
 -p  <integer>    = Remote port (default: 5060)
 -ip <string>     = Source IP (default: local IP address)
@@ -49,6 +50,7 @@ Usage: perl sipdigestleak.pl -h <host> [options]
 $ perl sipdigestleak.pl -h 192.168.0.1
 $ perl sipdigestleak.pl -h 192.168.0.1 -p 5080 -v
 \$ perl $0 -h 192.168.0.1 -sd data.txt
+\$ perl $0 -h 192.168.0.1 -f 666666666 -fn Devil
 ```
 
 # Example #
