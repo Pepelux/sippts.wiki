@@ -16,17 +16,6 @@ Script                                                         Phone
       <--- BYE (with digest response)                      <---
 ```
 
-# Features #
-Sipcrack allows us to:
-  * Test remotely a list of users and passwords using REGISTER method.
-  * Test users and passwords on a network range.
-  * Use a prefix for extensions range (maybe user and extension is not the same).
-  * Connect over UDP or TCP protocol.
-  * Try UDP and TCP at the same time.
-  * Resume a previous session.
-  * Analyze responses using verbose mode.
-  * Allow us to customize the UserAgent.
-
 # Usage #
 ```
 $ perl sipdigestleak.pl
@@ -43,7 +32,7 @@ Usage: perl sipdigestleak.pl -h <host> [options]
 -p  <integer>    = Remote port (default: 5060)
 -ip <string>     = Source IP (default: local IP address)
 -ua <string>     = Customize the UserAgent
--sd <filename>   = Save data in a format SIPDump file
+-sd <filename>   = Save data in format of SIPDump file
 -v               = Verbose (trace information)
  
 == Examples ==
