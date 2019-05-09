@@ -27,7 +27,7 @@ $ perl sipscan.pl
 SipSCAN - by Pepelux <pepeluxx@gmail.com>
 -------
 
-Usage: perl /usr/share/sippts/sipscan.pl -h <host> [options]
+Usage: perl sipscan.pl -h <host> [options]
  
 == Options ==
 -m  <string>     = Method: REGISTER/INVITE/OPTIONS (default: OPTIONS)
