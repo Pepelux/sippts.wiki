@@ -24,8 +24,8 @@ Sipscan allows us to:
 ```
 $ perl sipscan.pl 
 
-SipSCAN v1.2 - by Pepelux <pepeluxx@gmail.com>
-------------
+SipSCAN - by Pepelux <pepeluxx@gmail.com>
+-------
 
 Usage: perl /usr/share/sippts/sipscan.pl -h <host> [options]
  
@@ -37,21 +37,22 @@ Usage: perl /usr/share/sippts/sipscan.pl -h <host> [options]
 -r  <integer>    = Remote port (default: 5060)
 -proto <string>  = Protocol (udp, tcp or all (both of them) - By default: ALL)
 -ip <string>     = Source IP (by default it is the same as host)
+-db              = Save results into database (sippts.db)
 -nodb            = Don't save into database (default save results on sippts.db)
 -v               = Verbose (trace information)
 -vv              = More verbose (more detailed trace)
  
 == Examples ==
-$perl /usr/share/sippts/sipscan.pl -h 192.168.0.1
+$ perl /usr/share/sippts/sipscan.pl -h 192.168.0.1
         To search SIP services on 192.168.0.1 port 5060 (using OPTIONS method)
         To search several ranges
-$perl /usr/share/sippts/sipscan.pl -h 192.168.0.1,192.168.2.0/24.192.168.3.1-192.168.20.200
+$ perl /usr/share/sippts/sipscan.pl -h 192.168.0.1,192.168.2.0/24.192.168.3.1-192.168.20.200
         To search SIP services using INVITE method
-$perl /usr/share/sippts/sipscan.pl -h 192.168.0.1 -m INVITE
+$ perl /usr/share/sippts/sipscan.pl -h 192.168.0.1 -m INVITE
         To search SIP services on 192.168.0.1 port 5060 (using INVITE method)
-$perl /usr/share/sippts/sipscan.pl -h 192.168.0.0/24 -v -t tcp
+$ perl /usr/share/sippts/sipscan.pl -h 192.168.0.0/24 -v -proto tcp
         To search SIP services on 192.168.0.0 network by TCP connection (using OPTIONS method)
-$perl /usr/share/sippts/sipscan.pl -h 192.168.0.1-192.168.0.100 -r 5060-5070 -vv
+$ perl /usr/share/sippts/sipscan.pl -h 192.168.0.1-192.168.0.100 -r 5060-5070 -vv
         To search SIP services on 192.168.0.100 ports from 5060 to 5070 (using OPTIONS method)
 ```
 
@@ -61,7 +62,7 @@ $ perl sipscan.pl -h 192.168.0.1
 ```
   * To search SIP services on 192.168.0.0 network (over TCP connection).
 ```
-$ perl sipscan.pl -h 192.168.0.0/24 -t tcp
+$ perl sipscan.pl -h 192.168.0.0/24 -proto tcp
 ```
   * To search a large range of SIP services (using REGISTER method).
 ```
