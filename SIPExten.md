@@ -62,9 +62,9 @@ $ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -ua myUserAgent
 # Example #
 ```
 $ perl sipexten.pl -h 192.168.0.55 -e 100-200
-^C
-IP address	Port	Extension	Authentication
-==========	====	=========	==============
-192.168.0.55	5060	100		No authentication required
-192.168.0.55	5060	101		Require authentication
+
+IP address	Port	Extension	Authentication                  User-Agent
+==========	====	=========	==============                  ==========
+192.168.0.55	5060	100		No authentication required      Asterisk PBX 16.2.1
+192.168.0.55	5060	101		Require authentication          Asterisk PBX 16.2.1
 ```
