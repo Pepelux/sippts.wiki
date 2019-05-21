@@ -50,8 +50,8 @@ $ perl sipcrack.pl -h 192.168.0.55 -e 100-200 -w dictionary
 Found match: 192.168.0.55:5060 - User: 100 - Pass: p3p3lux
 Found match: 192.168.0.55:5060 - User: 101 - Pass: p3p3lux
 
-IP address	Port	Exten	Pass
-==========	====	=====	====
-192.168.0.55	5060	100	p3p3lux
-192.168.0.55	5060	101	p3p3lux
+IP address	Port	Proto   Exten	Pass
+==========	====	=====   =====	====
+192.168.0.55	5060	udp     100	p3p3lux
+192.168.0.55	5060	udp     101	p3p3lux
 ```
