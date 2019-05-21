@@ -97,7 +97,6 @@ $ perl sipscan.pl -h 192.168.0.0/24 -r 5060-5070
 IP address	Port	Proto	User-Agent	                      Web
 ==========	====	=====	==========	                      ===
 192.168.0.51    5060    udp	kamailio (4.2.1 (x86_64/linux))
-192.168.0.54    5060    tcp	kamailio (4.2.1 (x86_64/linux))
 192.168.0.55    5060    udp	Asterisk PBX 1.8.13.1~dfsg1-3+deb7u3
 192.168.0.126	5064	udp	Grandstream GXP2130 1.0.9.69	      80/tcp
 192.168.0.153	5060	udp	Fanvil X6 1.4.5 0c383e1eb36c	      80/tcp
