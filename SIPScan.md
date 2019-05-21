@@ -38,7 +38,6 @@ Usage: perl sipscan.pl -h <host> [options]
 -proto <string>  = Protocol (udp, tcp or all (both of them) - By default: ALL)
 -ip <string>     = Source IP (by default it is the same as host)
 -db              = Save results into database (sippts.db)
--nodb            = Don't save into database (default save results on sippts.db)
 -v               = Verbose (trace information)
 -vv              = More verbose (more detailed trace)
  
