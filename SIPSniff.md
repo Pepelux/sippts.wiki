@@ -39,8 +39,6 @@ Digest username="101", realm="asterisk", nonce="009ae95a", uri="sip:192.168.0.55
 Digest username="1000",realm="asterisk",nonce="155bbc9a",uri="sip:9011972595821839@192.168.0.55",response="aa8ed081d55fd7f7ba823f4737333f2c",algorithm=MD5
 ```
 
-Mmmm yes, the last capture (user=1000) is a real attack while I was testing the script in my honeypot :-O
-
 ```
 $ sudo perl sipsniff.pl -i eth0
 [+] 192.168.0.18:5070 => 192.168.0.55:5060
