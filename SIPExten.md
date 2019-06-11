@@ -41,7 +41,7 @@ Usage: perl sipexten.pl -h <host> [options]
 
   * Search for extension range on a specific server.
 ```
-$ perl sipexten.pl -h 192.168.0.1 -e 100-200
+$ perl sipexten.pl -h 192.168.0.1 -e 100-200 -m REGISTER
 ```
   * Search extensions from 100 to 2000 on a network range with destination port between 5060 and 5080.
 ```
@@ -62,10 +62,11 @@ $ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -ua myUserAgent
 
 # Example #
 ```
-$ perl sipexten.pl -h 192.168.0.55 -e 100-200
+$ perl sipexten.pl -h 192.168.0.55 -e 100-200 -m REGISTER
 
 IP address	Port	Extension	Authentication                  User-Agent
 ==========	====	=========	==============                  ==========
 192.168.0.55	5060	100		No authentication required      Asterisk PBX 16.2.1
 192.168.0.55	5060	101		Require authentication          Asterisk PBX 16.2.1
+192.168.0.55	5060	102		IP filtered                     Asterisk PBX 16.2.1
 ```
