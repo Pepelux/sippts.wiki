@@ -24,6 +24,7 @@ SipEXTEN - by Pepelux <pepeluxx@gmail.com>
 Usage: perl sipexten.pl -h <host> [options]
  
 == Options ==
+-m  <string>     = Method: REGISTER/INVITE/OPTIONS (default: OPTIONS)
 -e  <string>     = Extensions (default 100-1000)
 -s  <integer>    = Source number (CallerID) (default: 100)
 -d  <integer>    = Destination number (default: 100)
