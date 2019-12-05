@@ -35,7 +35,6 @@ Usage: perl sipexten.pl -h <host> [options]
 -r  <integer>    = Remote port (default: 5060)
 -p  <string>     = Prefix (for extensions)
 -proto <string>  = Protocol (udp, tcp or all (both of them) - By default: ALL)
--ip <string>     = Source IP (by default it is the same as host)
 -ua <string>     = Customize the UserAgent
 -db              = Save results into database (sippts.db)
                    database path: %PATH%/sippts.db
