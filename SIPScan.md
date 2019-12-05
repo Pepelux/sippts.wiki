@@ -15,7 +15,7 @@ Sipscan allows us to:
   * Analyze responses using verbose mode.
   * Check if there is a web panel.
   * Get all the phones on a network to ring at the same time (using INVITE as method).
-  * Allow us to customize the UserAgent.
+  * To customize the UserAgent.
   * It is possible to save all operations into a database.
   * It is possible to run it in silent mode.
   * It uses multithread to run faster.
