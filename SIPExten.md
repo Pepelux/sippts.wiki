@@ -24,19 +24,25 @@ SipEXTEN - by Pepelux <pepeluxx@gmail.com>
 Usage: perl sipexten.pl -h <host> [options]
  
 == Options ==
--m  <string>     = Method: REGISTER/INVITE/OPTIONS (default: OPTIONS)
--e  <string>     = Extensions (default 100-1000)
--s  <integer>    = Source number (CallerID) (default: 100)
--d  <integer>    = Destination number (default: 100)
+-m  <string>     = Method: REGISTER/INVITE/OPTIONS (default: REGISTER)
+-e  <string>     = Extensions (default 100-300)
+-fu  <string>    = From User (by default 100)
+-fn  <string>    = From Name
+-tu  <string>    = To User (by default 100)
+-tn  <string>    = To Name
+-cd <string>     = Contact Domain (by default 1.1.1.1)
+-d  <string>     = Domain (by default: destination IP address)
 -r  <integer>    = Remote port (default: 5060)
 -p  <string>     = Prefix (for extensions)
--proto <string>  = Protocol (UDP or TCP - By default: UDP)
+-proto <string>  = Protocol (udp, tcp or all (both of them) - By default: ALL)
 -ip <string>     = Source IP (by default it is the same as host)
 -ua <string>     = Customize the UserAgent
 -db              = Save results into database (sippts.db)
+                   database path: %PATH%/sippts.db
 -nolog           = Don't show anything on the console
 -v               = Verbose (trace information)
 -vv              = More verbose (more detailed trace)
+-version         = Show version and search for updates
 ```
 
   * Search for extension range on a specific server.
@@ -58,6 +64,9 @@ $ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -db -nolog
   * Maybe 'pplsip' is a known UserAgent and the system automatically blocks the SIP messages. You can change it with a -ua parameter.
 ```
 $ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -ua myUserAgent
+```
+perl sipexten.pl -h 192.168.0.0/24 -e 100-101 -p user
+   * To check extension user100 and user101
 ```
 
 # Example #
