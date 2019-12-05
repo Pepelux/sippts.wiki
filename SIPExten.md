@@ -32,6 +32,7 @@ Usage: perl sipexten.pl -h <host> [options]
 -tn  <string>    = To Name
 -cd <string>     = Contact Domain (by default 1.1.1.1)
 -d  <string>     = Domain (by default: destination IP address)
+-l  <integer>    = Local port (default: 5070)
 -r  <integer>    = Remote port (default: 5060)
 -p  <string>     = Prefix (for extensions)
 -proto <string>  = Protocol (udp, tcp or all (both of them) - By default: ALL)
