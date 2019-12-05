@@ -65,9 +65,9 @@ $ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -db -nolog
 ```
 $ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -ua myUserAgent
 ```
-   * To check extension user100 and user101
+   * To check extensions user100 and user101 in 192.169.0.100
 ```
-$ perl sipexten.pl -h 192.168.0.0/24 -e 100-101 -p user
+$ perl sipexten.pl -h 192.168.0.100 -e 100-101 -p user
 ```
 
 # Example #
