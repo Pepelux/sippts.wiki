@@ -31,29 +31,38 @@ Usage: perl sipscan.pl -h <host> [options]
  
 == Options ==
 -m  <string>     = Method: REGISTER/INVITE/OPTIONS (default: OPTIONS)
--u  <string>     = Username
--s  <integer>    = Source number (CallerID) (default: 100)
--d  <integer>    = Destination number (default: 100)
+-fu  <string>    = From User (by default 100)
+-fn  <string>    = From Name
+-tu  <string>    = To User (by default 100)
+-tn  <string>    = To Name
+-cd <string>     = Contact Domain (by default 1.1.1.1)
+-l  <integer>    = Local port (default: 5070)
 -r  <integer>    = Remote port (default: 5060)
+-d  <string>     = Domain (by default: destination IP address)
 -proto <string>  = Protocol (udp, tcp or all (both of them) - By default: ALL)
--ip <string>     = Source IP (by default it is the same as host)
+-ua <string>     = Customize the UserAgent
 -db              = Save results into database (sippts.db)
+                   database path: %PATH%/sippts.db
 -nolog           = Don't show anything on the console
+-noth            = Don't use threads
+-web             = Search web control panel
 -v               = Verbose (trace information)
 -vv              = More verbose (more detailed trace)
+-version         = Show version and search for updates
  
 == Examples ==
-$ perl /usr/share/sippts/sipscan.pl -h 192.168.0.1
+$ perl sipscan.pl -h 192.168.0.1
         To search SIP services on 192.168.0.1 port 5060 (using OPTIONS method)
         To search several ranges
-$ perl /usr/share/sippts/sipscan.pl -h 192.168.0.1,192.168.2.0/24.192.168.3.1-192.168.20.200
+$ perl sipscan.pl -h 192.168.0.1,192.168.2.0/24.192.168.3.1-192.168.20.200
         To search SIP services using INVITE method
-$ perl /usr/share/sippts/sipscan.pl -h 192.168.0.1 -m INVITE
+$ perl sipscan.pl -h 192.168.0.1 -m INVITE
         To search SIP services on 192.168.0.1 port 5060 (using INVITE method)
-$ perl /usr/share/sippts/sipscan.pl -h 192.168.0.0/24 -v -proto tcp
+$ perl sipscan.pl -h 192.168.0.0/24 -v -proto tcp
         To search SIP services on 192.168.0.0 network by TCP connection (using OPTIONS method)
-$ perl /usr/share/sippts/sipscan.pl -h 192.168.0.1-192.168.0.100 -r 5060-5070 -vv
+$ perl sipscan.pl -h 192.168.0.1-192.168.0.100 -r 5060-5070 -vv
         To search SIP services on 192.168.0.100 ports from 5060 to 5070 (using OPTIONS method)
+\$perl sipscan.pl -h 192.168.0.1 -fn Bob -tn Alice -fu 100 -tu 101 -cd 1.2.3.4 -d sip.mydomain.com -vv
 ```
 
   * To search SIP services on a simple IP address, for example 192.168.0.1 port 5060 (using OPTIONS method).
