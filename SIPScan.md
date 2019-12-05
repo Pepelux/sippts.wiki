@@ -36,9 +36,9 @@ Usage: perl sipscan.pl -h <host> [options]
 -tu  <string>    = To User (by default 100)
 -tn  <string>    = To Name
 -cd <string>     = Contact Domain (by default 1.1.1.1)
+-d  <string>     = Domain (by default: destination IP address)
 -l  <integer>    = Local port (default: 5070)
 -r  <integer>    = Remote port (default: 5060)
--d  <string>     = Domain (by default: destination IP address)
 -proto <string>  = Protocol (udp, tcp or all (both of them) - By default: ALL)
 -ua <string>     = Customize the UserAgent
 -db              = Save results into database (sippts.db)
