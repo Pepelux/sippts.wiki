@@ -42,46 +42,58 @@ SipINVITE - by Pepelux <pepeluxx@gmail.com>
 Usage: perl sipinvite.pl -h <host> -d <dst_number> [options]
  
 == Options ==
--d  <integer>    = Destination number
--u  <string>     = Username to authenticate
--p  <string>     = Password to authenticate
--s  <integer>    = Source number (CallerID) (default: 100)
+-u  <string>     = Authentication user
+-p  <string>     = Authentication password
+-fu  <string>    = From User (by default 100)
+-fn  <string>    = From Name
+-tn  <string>    = To Name
+-cd <string>     = Contact Domain (by default 1.1.1.1)
+-d  <string>     = Domain (by default: destination IP address)
+-l  <integer>    = Local port (default: 5070)
 -r  <integer>    = Remote port (default: 5060)
 -t  <integer>    = Transfer call to another number
 -ip <string>     = Source IP (by default it is the same as host)
 -ua <string>     = Customize the UserAgent
+-proto <string>  = Protocol (udp, tcp or all (both of them) - By default: UDP)
 -v               = Verbose (trace information)
+-log             = Save results into sipinvite.log file
+-version         = Show version and search for updates
+
 ```
 
   * Trying to make a call to the exten 100 (without auth).
 ```
-$perl sipinvite.pl -h 192.168.0.1 -d 100
+$perl sipinvite.pl -h 192.168.0.1 -tu 100
 ```
   * Trying to make a call to the exten 100 (with auth).
 ```
-$perl sipinvite.pl -h 192.168.0.1 -u sipuser -p supersecret -d 100 -r 5080
+$perl sipinvite.pl -h 192.168.0.1 -u sipuser -p supersecret -tu 100
 ```
   * Trying to make a call to the number 555555555 (without auth) with source number 200.
 ```
-$perl sipinvite.pl -h 192.168.0.1 -s 200 -d 555555555 -v
+$perl sipinvite.pl -h 192.168.0.1 -fu 200 -tu 555555555 -v
 ```
-  * Trying to make a call to the number 555555555 (without auth) and tranfer it to number 666666666.
+  * Trying to make a call to the number 555555555 (without auth) and tranfer it to number 444444444.
 ```
-$perl sipinvite.pl -h 192.168.0.1 -d 555555555 -t 666666666
+$perl sipinvite.pl -h 192.168.0.1 -tu 555555555 -t 444444444
 ```
-  * Trying to make a call to the number 555555555 (without auth) using callerid 123456789 and tranfer it to number 666666666.
+  * Trying to make a call to the number 555555555 (without auth) using callerid 123456789 and tranfer it to number 444444444.
 ```
-$perl sipinvite.pl -h 192.168.0.1 -d 555555555 -t 666666666 -s 123456789
+$perl sipinvite.pl -h 192.168.0.1 -tu 555555555 -t 444444444 -fu 123456789
 ```
   * Maybe 'pplsip' is a known UserAgent and the system automatically blocks the SIP messages. You can change it with a -ua parameter.
 ```
-$ perl sipinvite.pl -h 192.168.0.1 -d 555555555 -t 666666666 -ua myUserAgent
+$ perl sipinvite.pl -h 192.168.0.1 -tu 555555555 -ua myUserAgent
+```
+  * The call from de Devil };->
+```
+$ perl sipinvite.pl -h 192.168.0.1 -tu 555555555 -fu 666666666 -fn Devil
 ```
 
 # Examples #
-  * Asterisk server with a well-configured context but that allows us to make calls without user authentication:
+  * Asterisk server with a well-configured context could allow us to make calls without user authentication:
 ```
-$ perl sipinvite.pl -h 192.168.0.55 -d 0034666666666
+$ perl sipinvite.pl -h 192.168.0.55 -tu 0034666666666
 [+] Sending INVITE 100 => 0034666666666
 [-] 404 Not Found
 ```
@@ -93,7 +105,7 @@ NOTICE[1034]: chan_sip.c:22753 handle_request_invite: Call from '' (X.X.X.X:5070
 
   * Asterisk server with a bad-configured context and that also allows us to make calls without user authentication:
 ```
-$ perl sipinvite.pl -h 192.168.0.55 -d 0034666666666
+$ perl sipinvite.pl -h 192.168.0.55 -tu 0034666666666
 [+] Sending INVITE 100 => 0034666666666
 [-] 100 Trying
 [-] 183 Session Progress
@@ -110,7 +122,7 @@ On the Asterisk console you can see something similar to this:
 
 Trying a transfer in the same vulnerable server:
 ```
-$ perl sipinvite.pl -h 192.168.0.55 -d 0034666666666 -t 0034777777777
+$ perl sipinvite.pl -h 192.168.0.55 -tu 0034666666666 -t 0034777777777
 [+] Sending INVITE 100 => 0034666666666
 [-] 100 Trying
 [-] 183 Session Progress
