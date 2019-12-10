@@ -4,7 +4,7 @@ For example, if your Asterisk server has a bad context configuration, you can ac
 
 # Features #
 Sipinvite allows us to:
-  * Test remotely if a SIP server require authentication to make calls.
+  * Test remotely if a SIP server requires authentication to make calls.
   * Make calls without auth if the server has a bad configuration.
   * Transfer established calls to a second external number (1).
   * Alter the Callerid if the server allows it.
