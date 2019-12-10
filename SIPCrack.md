@@ -21,17 +21,21 @@ SipCRACK - by Pepelux <pepeluxx@gmail.com>
 Usage: perl sipcrack.pl -h <host> -w wordlist [options]
  
 == Options ==
--e  <string>     = Extension (default from 100 to 1000)
--s  <integer>    = Source number (CallerID) (default: 100)
--d  <integer>    = Destination number (default: 100)
+-e  <string>     = Extension (default from 100 to 300)
+-cd <string>     = Contact Domain (by default 1.1.1.1)
+-d  <string>     = Domain (by default: destination IP address)
+-l  <integer>    = Local port (default: 5070)
 -r  <integer>    = Remote port (default: 5060)
 -p  <string>     = Prefix (for extensions)
 -proto <string>  = Protocol (UDP or TCP - By default: UDP)
 -ip <string>     = Source IP (by default it is the same as host)
+-ua <string>     = Customize the UserAgent
 -resume          = Resume last session
+-db              = Save results into database (sippts.db)
 -w               = Wordlist
 -v               = Verbose (trace information)
 -vv              = More verbose (more detailed trace)
+-version         = Show version and search for updates
 ```
 
   * Try to crack extensions from 100 to 1000 on 192.168.0.1 port 5060.
