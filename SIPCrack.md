@@ -28,7 +28,6 @@ Usage: perl sipcrack.pl -h <host> -w wordlist [options]
 -r  <integer>    = Remote port (default: 5060)
 -p  <string>     = Prefix (for extensions)
 -proto <string>  = Protocol (UDP or TCP - By default: UDP)
--ip <string>     = Source IP (by default it is the same as host)
 -ua <string>     = Customize the UserAgent
 -resume          = Resume last session
 -db              = Save results into database (sippts.db)
