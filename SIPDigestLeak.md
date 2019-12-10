@@ -26,20 +26,24 @@ SipDigestLeak - by Pepelux <pepeluxx@gmail.com>
 Usage: perl sipdigestleak.pl -h <host> [options]
  
 == Options ==
--f  <string>     = From user (default: 100)
--fn <string>     = From name (default blank)
--t  <string>     = To user (default: 100)
--p  <integer>    = Remote port (default: 5060)
--ip <string>     = Source IP (default: local IP address)
+-fu  <string>    = From User (by default 100)
+-fn  <string>    = From Name
+-tu  <string>    = To User (by default 100)
+-tn  <string>    = To Name
+-cd <string>     = Contact Domain (by default 1.1.1.1)
+-d  <string>     = Domain (by default: destination IP address)
+-l  <integer>    = Local port (default: 5070)
+-r  <integer>    = Remote port (default: 5060)
 -ua <string>     = Customize the UserAgent
--sd <filename>   = Save data in format of SIPDump file
+-sd <filename>   = Save data in a format SIPDump file
 -v               = Verbose (trace information)
+-version         = Show version and search for updates
  
 == Examples ==
 $ perl sipdigestleak.pl -h 192.168.0.1
-$ perl sipdigestleak.pl -h 192.168.0.1 -p 5080 -v
+$ perl sipdigestleak.pl -h 192.168.0.1 -r 5080 -v
 \$ perl $0 -h 192.168.0.1 -sd data.txt
-\$ perl $0 -h 192.168.0.1 -f 666666666 -fn Devil
+\$ perl $0 -h 192.168.0.1 -fu 666666666 -fn Devil
 ```
 
 # Example #
