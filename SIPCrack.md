@@ -31,7 +31,6 @@ Usage: perl sipcrack.pl -h <host> -w wordlist [options]
 -ua <string>     = Customize the UserAgent
 -resume          = Resume last session
 -db              = Save results into database (sippts.db)
--w               = Wordlist
 -v               = Verbose (trace information)
 -vv              = More verbose (more detailed trace)
 -version         = Show version and search for updates
