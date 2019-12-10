@@ -1,4 +1,4 @@
-Sipcrack is a remote password cracker. Sipcrack can test passwords for several users in different IPs and port ranges.
+Sipcrack is a remote password cracker for SIP services. Sipcrack can test passwords for several users in different IPs and port ranges.
 
 # Features #
 Sipcrack allows us to:
