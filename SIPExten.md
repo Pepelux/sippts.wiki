@@ -28,8 +28,6 @@ Usage: perl sipexten.pl -h <host> [options]
 -e  <string>     = Extensions (default 100-300)
 -fu  <string>    = From User (by default 100)
 -fn  <string>    = From Name
--tu  <string>    = To User (by default 100)
--tn  <string>    = To Name
 -cd <string>     = Contact Domain (by default 1.1.1.1)
 -d  <string>     = Domain (by default: destination IP address)
 -l  <integer>    = Local port (default: 5070)
