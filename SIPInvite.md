@@ -12,7 +12,7 @@ Sipinvite allows us to:
   * Allow us to customize the UserAgent.
   * It can use a valid user/pass to make calls with authentication.
 
-(1) If you can send an INVITE through a bad configured server and the call sound on the target number, it is possible to send a second message (a REFER on this case) to transfer the call to another number:
+(1) If you can send an INVITE through a bad configured server and the call sounds on the target number, it is possible to send a second message (a REFER on this case) to transfer the call to another number:
 
 ```
 SipINVITE                     SIP Server                      Phone1              Phone2
@@ -52,7 +52,6 @@ Usage: perl sipinvite.pl -h <host> -tu <dst_number> [options]
 -l  <integer>    = Local port (default: 5070)
 -r  <integer>    = Remote port (default: 5060)
 -t  <integer>    = Transfer call to another number
--ip <string>     = Source IP (by default it is the same as host)
 -ua <string>     = Customize the UserAgent
 -proto <string>  = Protocol (udp, tcp or all (both of them) - By default: UDP)
 -v               = Verbose (trace information)
