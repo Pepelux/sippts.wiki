@@ -39,7 +39,7 @@ $ perl sipinvite.pl
 SipINVITE - by Pepelux <pepeluxx@gmail.com>
 ---------
 
-Usage: perl sipinvite.pl -h <host> -d <dst_number> [options]
+Usage: perl sipinvite.pl -h <host> -tu <dst_number> [options]
  
 == Options ==
 -u  <string>     = Authentication user
