@@ -1,7 +1,7 @@
-Sipcrack is a remote password cracker for SIP services. Sipcrack can test passwords for several users in different IPs and port ranges.
+Sipcracker is a remote password cracker for SIP services. Sipcracker can test passwords for several users in different IPs and port ranges.
 
 # Features #
-Sipcrack allows us to:
+Sipcracker allows us to:
   * Test remotely a list of users and passwords using REGISTER method.
   * Test users and passwords on a network range.
   * Use a prefix for extensions range (maybe user and extension is not the same).
@@ -13,12 +13,12 @@ Sipcrack allows us to:
 
 # Usage #
 ```
-$ perl sipcrack.pl
+$ perl sipcracker.pl
 
-SipCRACK - by Pepelux <pepeluxx@gmail.com>
+SipCRACKER - by Pepelux <pepeluxx@gmail.com>
 --------
 
-Usage: perl sipcrack.pl -h <host> -w wordlist [options]
+Usage: perl sipcracker.pl -h <host> -w wordlist [options]
  
 == Options ==
 -e  <string>     = Extension (default from 100 to 300)
@@ -38,7 +38,7 @@ Usage: perl sipcrack.pl -h <host> -w wordlist [options]
 
   * Try to crack extensions from 100 to 1000 on 192.168.0.1 port 5060.
 ```
-perl sipcrack.pl -h 192.168.0.1 -w wordlist
+perl sipcracker.pl -h 192.168.0.1 -w wordlist
 ```
 
   * Try to crack extensions from user100 to user200 on 192.168.0.0 network.
@@ -48,7 +48,7 @@ perl sipcrack.pl -h 192.168.0.0/24 -e 100-200 -p user -w wordlist
 
 # Example #
 ```
-$ perl sipcrack.pl -h 192.168.0.55 -e 100-200 -w dictionary
+$ perl sipcracker.pl -h 192.168.0.55 -e 100-200 -w dictionary
 Found match: 192.168.0.55:5060 - User: 100 - Pass: p3p3lux
 Found match: 192.168.0.55:5060 - User: 101 - Pass: p3p3lux
 
