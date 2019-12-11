@@ -30,19 +30,19 @@ SipSCAN - by Pepelux <pepeluxx@gmail.com>
 Usage: perl sipscan.pl -h <host> [options]
  
 == Options ==
--m  <string>     = Method: REGISTER/INVITE/OPTIONS (default: OPTIONS)
--fu  <string>    = From User (by default 100)
--fn  <string>    = From Name
--tu  <string>    = To User (by default 100)
--tn  <string>    = To Name
+-m <string>      = Method: REGISTER/INVITE/OPTIONS (default: OPTIONS)
+-fu <string>     = From User (by default 100)
+-fn <string>     = From Name
+-tu <string>     = To User (by default 100)
+-tn <string>     = To Name
 -cd <string>     = Contact Domain (by default 1.1.1.1)
--d  <string>     = Domain (by default: destination IP address)
--l  <integer>    = Local port (default: 5070)
--r  <integer>    = Remote port (default: 5060)
+-d <string>      = Domain (by default: destination IP address)
+-r <integer>     = Remote port (default: 5060)
 -proto <string>  = Protocol (udp, tcp or all (both of them) - By default: ALL)
 -ua <string>     = Customize the UserAgent
 -db              = Save results into database (sippts.db)
                    database path: %PATH%/sippts.db
+-th <integer>    = Number of threads (by default 300)
 -nolog           = Don't show anything on the console
 -noth            = Don't use threads
 -web             = Search web control panel
