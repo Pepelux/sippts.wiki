@@ -4,7 +4,7 @@ Sippts is a suite of tools to audit VoIP servers and devices using SIP protocol.
 
 **_Sipscan_**
 
-Fast scanner for SIP services that uses multithread. Sipscan can check several IPs and port ranges and it works with UDP or TCP.
+Fast scanner for SIP services that uses multithread. Sipscan can check several IPs and port ranges and it works with UDP, TCP and TLS.
 
 [Click here to read more about SIPscan](https://github.com/Pepelux/sippts/wiki/SIPscan)
 
