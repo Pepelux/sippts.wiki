@@ -6,8 +6,7 @@ Sipexten allows us to:
   * Identify extensions on a SIP server.
   * Scan large ranges of networks.
   * Scan large ranges of extensions.
-  * Connect over UDP or TCP protocol.
-  * Try UDP and TCP at the same time.
+  * Connect over UDP, TCP or TLS protocol.
   * It tells you if the extension line requires authentication or not.
   * Analyze responses using verbose mode.
   * Allow us to customize the UserAgent.
@@ -33,7 +32,7 @@ Usage: perl sipexten.pl -h <host> [options]
 -l  <integer>    = Local port (default: 5070)
 -r  <integer>    = Remote port (default: 5060)
 -p  <string>     = Prefix (for extensions)
--proto <string>  = Protocol (udp, tcp or all (both of them) - By default: ALL)
+-proto <string>  = Protocol (udp, tcp or tls - By default: udp)
 -ua <string>     = Customize the UserAgent
 -db              = Save results into database (sippts.db)
                    database path: %PATH%/sippts.db
