@@ -5,8 +5,7 @@ Sipcracker allows us to:
   * Test remotely a list of users and passwords using REGISTER method.
   * Test users and passwords on a network range.
   * Use a prefix for extensions range (maybe user and extension is not the same).
-  * Connect over UDP or TCP protocol.
-  * Try UDP and TCP at the same time.
+  * Connect over UDP, TCP or TLS protocol.
   * Resume a previous session.
   * Analyze responses using verbose mode.
   * Allow us to customize the UserAgent.
@@ -27,7 +26,7 @@ Usage: perl sipcracker.pl -h <host> -w wordlist [options]
 -l  <integer>    = Local port (default: 5070)
 -r  <integer>    = Remote port (default: 5060)
 -p  <string>     = Prefix (for extensions)
--proto <string>  = Protocol (UDP or TCP - By default: UDP)
+-proto <string>  = Protocol (UDP, TCP or TLS - By default: UDP)
 -ua <string>     = Customize the UserAgent
 -resume          = Resume last session
 -db              = Save results into database (sippts.db)
