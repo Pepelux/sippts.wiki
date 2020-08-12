@@ -1,14 +1,14 @@
-Sipscan is a very fast scanner for SIP services over UDP. It uses multithread and can scan large ranges of networks.
+Sipscan is a very fast scanner for SIP services over UDP, TCP or TLS. It uses multithread and can scan large ranges of networks.
 
 # Features #
 Sipscan works sending and waiting well-formed SIP packages. For example, Nmap is a great tool for scanning networks, but over UDP it is better and faster to send well-formed SIP packages and wait valid responses.
 
-Sipscan tries, by default, to connect over the UDP protocol. If the connection fails, it will try over TCP. You can also force to use only over UDP or TCP.
+Sipscan tries, by default, to connect over the UDP, TCP and TLS protocols. You can also force to use only over UDP, TCP or TLS.
 
 Sipscan allows us to:
   * Identify PBX servers and SIP devices (SIP proxy, PBX, phone, gateway, etc).
-  * Connect over UDP or TCP protocol.
-  * Test over UDP and TCP at the same time.
+  * Connect over UDP, TCP or TLS protocol.
+  * Test over UDP, TCP and TLS at the same time.
   * Use different methods like REGISTER, INVITE or OPTIONS.
   * Scan large ranges of networks.
   * Scan large ranges of ports.
@@ -38,7 +38,7 @@ Usage: perl sipscan.pl -h <host> [options]
 -cd <string>     = Contact Domain (by default 1.1.1.1)
 -d <string>      = Domain (by default: destination IP address)
 -r <integer>     = Remote port (default: 5060)
--proto <string>  = Protocol (udp, tcp or all (both of them) - By default: ALL)
+-proto <string>  = Protocol (udp, tcp or tls - By default: all of them)
 -ua <string>     = Customize the UserAgent
 -db              = Save results into database (sippts.db)
                    database path: %PATH%/sippts.db
@@ -72,6 +72,10 @@ $ perl sipscan.pl -h 192.168.0.1
   * To search SIP services on 192.168.0.0 network (over TCP connection).
 ```
 $ perl sipscan.pl -h 192.168.0.0/24 -proto tcp
+```
+  * To search SIP services on 192.168.0.0 network (over TLS connection).
+```
+$ perl sipscan.pl -h 192.168.0.0/24 -proto tls
 ```
   * To search a large range of SIP services (using REGISTER method).
 ```
