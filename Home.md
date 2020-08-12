@@ -14,11 +14,11 @@ Identifies extensions on a SIP server. Also tells you if the extension line requ
 
 [Click here to read more about SIPexten](https://github.com/Pepelux/sippts/wiki/SIPexten)
 
-**_Sipcrack_**
+**_Sipcracker_**
 
 Remote password cracker. Sipcrack uses multithread and can test passwords for several users in different IPs and port ranges.
 
-[Click here to read more about SIPcrack](https://github.com/Pepelux/sippts/wiki/SIPcrack)
+[Click here to read more about SIPcrack](https://github.com/Pepelux/sippts/wiki/SIPcracker)
 
 **_Sipreport_**
 
