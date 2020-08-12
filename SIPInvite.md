@@ -4,6 +4,7 @@ For example, if your Asterisk server has a bad context configuration, you can ac
 
 # Features #
 Sipinvite allows us to:
+  * Connect over UDP, TCP or TLS protocol.
   * Test remotely if a SIP server requires authentication to make calls.
   * Make calls without auth if the server has a bad configuration.
   * Transfer established calls to a second external number (1).
@@ -53,7 +54,7 @@ Usage: perl sipinvite.pl -h <host> -tu <dst_number> [options]
 -r  <integer>    = Remote port (default: 5060)
 -t  <integer>    = Transfer call to another number
 -ua <string>     = Customize the UserAgent
--proto <string>  = Protocol (udp, tcp or all (both of them) - By default: UDP)
+-proto <string>  = Protocol (udp, tcp or tls - By default: UDP)
 -v               = Verbose (trace information)
 -log             = Save results into sipinvite.log file
 -version         = Show version and search for updates
