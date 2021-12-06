@@ -2,7 +2,7 @@ Sipsniff is a very simple sniffer for SIP protocol that allows us to filter by S
 
 # Features #
 Sipsniff allows us to:
-  * Capture SIP packets in show then in plaintext
+  * Capture SIP packets and display them in plain text
   * Filter INVITE messages
   * Filter authentication digest
 
