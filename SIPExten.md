@@ -15,65 +15,22 @@ Sipexten allows us to:
 
 # Usage #
 ```
-$ perl sipexten.pl 
+$ python3 sipexten.py -h
 
-SipEXTEN - by Pepelux <pepeluxx@gmail.com>
---------
-
-Usage: perl sipexten.pl -h <host> [options]
- 
-== Options ==
--m  <string>     = Method: REGISTER/INVITE/OPTIONS (default: REGISTER)
--e  <string>     = Extensions (default 100-300)
--fu  <string>    = From User (by default 100)
--fn  <string>    = From Name
--cd <string>     = Contact Domain (by default 1.1.1.1)
--d  <string>     = Domain (by default: destination IP address)
--l  <integer>    = Local port (default: 5070)
--r  <integer>    = Remote port (default: 5060)
--p  <string>     = Prefix (for extensions)
--proto <string>  = Protocol (udp, tcp or tls - By default: udp)
--ua <string>     = Customize the UserAgent
--db              = Save results into database (sippts.db)
-                   database path: %PATH%/sippts.db
--nolog           = Don't show anything on the console
--v               = Verbose (trace information)
--vv              = More verbose (more detailed trace)
--version         = Show version and search for updates
-```
-
-  * Search for extension range on a specific server.
-```
-$ perl sipexten.pl -h 192.168.0.1 -e 100-200 -m REGISTER
-```
-  * Search extensions from 100 to 2000 on a network range with destination port between 5060 and 5080.
-```
-$ perl sipexten.pl -h 192.168.0.0/24 -e 100-2000 -r 5060-5080
-```
-  * If you want to save all operations into a database, you can use -db parameter.
-```
-$ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -db
-```
-  * Also you can run it in silent mode.
-```
-$ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -db -nolog
-```
-  * Maybe 'pplsip' is a known UserAgent and the system automatically blocks the SIP messages. You can change it with a -ua parameter.
-```
-$ perl sipexten.pl -h 192.168.0.0/24 -e 100-200 -ua myUserAgent
-```
-   * To check extensions user100 and user101 in 192.169.0.100
-```
-$ perl sipexten.pl -h 192.168.0.100 -e 100-101 -p user
-```
-
-# Example #
-```
-$ perl sipexten.pl -h 192.168.0.55 -e 100-200 -m REGISTER
-
-IP address	Port	Extension	Authentication                  User-Agent
-==========	====	=========	==============                  ==========
-192.168.0.55	5060	100		No authentication required      Asterisk PBX 16.2.1
-192.168.0.55	5060	101		Require authentication          Asterisk PBX 16.2.1
-192.168.0.55	5060	102		IP filtered                     Asterisk PBX 16.2.1
+optional arguments:
+  -h, --help                                      show this help message and exit
+  -i IPADDR, --ip IPADDR                          Target IP address
+  -r REMOTE_PORT, --remote_port REMOTE_PORT       Remote port (default: 5060)
+  -e EXTEN, --exten EXTEN                         Extensions to scan. Ex: 100 | 100,102,105 | 100-200 | 100,102,200-300 (default: 100-300)
+  -pr PREFIX, --prefix PREFIX                     Prefix for extensions, used for authentication
+  -p PROTO, --proto PROTO                         Protocol: udp|tcp|tls (default: udp)
+  -m METHOD, --method METHOD                      Method used to scan: options, invite, register (default: register)
+  -d DOMAIN, --domain DOMAIN                      SIP Domain or IP address. Ex: my.sipserver.com (default: target IP address)
+  -cd CONTACT_DOMAIN, --contact_domain CONTACT_DOMAIN
+                                                  Domain or IP address for Contact header. Ex: 10.0.1.2
+  -fu FROM_USER, --from_user FROM_USER            From User (default: 100)
+  -ua USER_AGENT, --user_agent USER_AGENT         User-Agent header (default: pplsip)
+  -th THREADS, --threads THREADS                  Number of threads (default: 100)
+  -v, --verbose                                   Increase verbosity
+  -vv, --more_verbose                             Increase more verbosity
 ```
