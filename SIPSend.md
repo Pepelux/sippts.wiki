@@ -2,7 +2,7 @@ SIPSend allow us to send a customized SIP message and analyze the response.
 
 # Usage #
 ```
-$ python3 sipsendn.py -h
+$ python3 sipsend.py -h
 
 optional arguments:
   -h, --help                                      show this help message and exit
