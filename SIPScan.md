@@ -22,97 +22,98 @@ Sipscan allows us to:
 
 # Usage #
 ```
-$ perl sipscan.pl 
+python3 sipscan.py -h
 
-SipSCAN - by Pepelux <pepeluxx@gmail.com>
--------
+usage: sipscan.py [-h] [-i IPADDR] [-r REMOTE_PORT] [-p PROTO] [-m METHOD] [-d DOMAIN] [-cd CONTACT_DOMAIN] [-fn FROM_NAME] [-fu FROM_USER] [-fd FROM_DOMAIN] [-tn TO_NAME]
+                  [-tu TO_USER] [-td TO_DOMAIN] [-ua USER_AGENT] [-th THREADS] [-ping] [-v] [-vv] [-f FILE]
 
-Usage: perl sipscan.pl -h <host> [options]
- 
-== Options ==
--m <string>      = Method: REGISTER/INVITE/OPTIONS (default: OPTIONS)
--fu <string>     = From User (by default 100)
--fn <string>     = From Name
--tu <string>     = To User (by default 100)
--tn <string>     = To Name
--cd <string>     = Contact Domain (by default 1.1.1.1)
--d <string>      = Domain (by default: destination IP address)
--r <integer>     = Remote port (default: 5060)
--proto <string>  = Protocol (udp, tcp or tls - By default: all of them)
--ua <string>     = Customize the UserAgent
--db              = Save results into database (sippts.db)
-                   database path: %PATH%/sippts.db
--th <integer>    = Number of threads (by default 300)
--nolog           = Don't show anything on the console
--noth            = Don't use threads
--web             = Search web control panel
--v               = Verbose (trace information)
--vv              = More verbose (more detailed trace)
--version         = Show version and search for updates
- 
-== Examples ==
-$ perl sipscan.pl -h 192.168.0.1
-        To search SIP services on 192.168.0.1 port 5060 (using OPTIONS method)
-        To search several ranges
-$ perl sipscan.pl -h 192.168.0.1,192.168.2.0/24.192.168.3.1-192.168.20.200
-        To search SIP services using INVITE method
-$ perl sipscan.pl -h 192.168.0.1 -m INVITE
-        To search SIP services on 192.168.0.1 port 5060 (using INVITE method)
-$ perl sipscan.pl -h 192.168.0.0/24 -v -proto tcp
-        To search SIP services on 192.168.0.0 network by TCP connection (using OPTIONS method)
-$ perl sipscan.pl -h 192.168.0.1-192.168.0.100 -r 5060-5070 -vv
-        To search SIP services on 192.168.0.100 ports from 5060 to 5070 (using OPTIONS method)
-\$perl sipscan.pl -h 192.168.0.1 -fn Bob -tn Alice -fu 100 -tu 101 -cd 1.2.3.4 -d sip.mydomain.com -vv
+
+░██████╗██╗██████╗░  ░██████╗░█████╗░░█████╗░███╗░░██╗
+██╔════╝██║██╔══██╗  ██╔════╝██╔══██╗██╔══██╗████╗░██║
+╚█████╗░██║██████╔╝  ╚█████╗░██║░░╚═╝███████║██╔██╗██║
+░╚═══██╗██║██╔═══╝░  ░╚═══██╗██║░░██╗██╔══██║██║╚████║
+██████╔╝██║██║░░░░░  ██████╔╝╚█████╔╝██║░░██║██║░╚███║
+╚═════╝░╚═╝╚═╝░░░░░  ╚═════╝░░╚════╝░╚═╝░░╚═╝╚═╝░░╚══╝
+
+    █▀█ █▀▀ █▀█ █▀▀ █░░ █░█ ▀▄▀
+BY  █▀▀ ██▄ █▀▀ ██▄ █▄▄ █▄█ █░█
+
+ -= SIP scanner =-
+
+optional arguments:
+  -h, --help                                      show this help message and exit
+  -i IPADDR, --ip IPADDR                          Host/IP address/network (ex: mysipserver.com | 192.168.0.10 | 192.168.0.0/24 | 192.168.0.0-255.255.0.0)
+  -r REMOTE_PORT, --remote_port REMOTE_PORT       Ports to scan. Ex: 5060 | 5070,5080 | 5060-5080 | 5060,5062,5070-5080 (default: 5060)
+  -p PROTO, --proto PROTO                         Protocol: udp|tcp|tls|all (default: udp)
+  -m METHOD, --method METHOD                      Method used to scan: options, invite, register (default: options)
+  -d DOMAIN, --domain DOMAIN                      SIP Domain or IP address. Ex: my.sipserver.com (default: target IP address)
+  -cd CONTACT_DOMAIN, --contact_domain CONTACT_DOMAIN
+                                                  Domain or IP address for Contact header. Ex: 10.0.1.2
+  -fn FROM_NAME, --from_name FROM_NAME            From Name. Ex: Bob
+  -fu FROM_USER, --from_user FROM_USER            From User (default: 100)
+  -fd FROM_DOMAIN, --from_domain FROM_DOMAIN      From Domain. Ex: 10.0.0.1
+  -tn TO_NAME, --to_name TO_NAME                  To Name. Ex: Alice
+  -tu TO_USER, --to_user TO_USER                  To User (default: 100)
+  -td TO_DOMAIN, --to_domain TO_DOMAIN            To Domain. Ex: 10.0.0.1
+  -ua USER_AGENT, --user_agent USER_AGENT         User-Agent header (default: pplsip)
+  -th THREADS, --threads THREADS                  Number of threads (default: 100)
+  -ping                                           Ping host before scan
+  -v, --verbose                                   Increase verbosity
+  -vv, --more_verbose                             Increase more verbosity
+  -f FILE, --file FILE                            File with several IPs or network ranges
+
+
+Fast SIP scanner using multithread. Sipscan can check several IPs and port ranges. It works with
+UDP, TCP and TLS protocols.
 ```
 
   * To search SIP services on a simple IP address, for example 192.168.0.1 port 5060 (using OPTIONS method).
 ```
-$ perl sipscan.pl -h 192.168.0.1
+$ python3 sipscan.py -i 192.168.0.1
 ```
   * To search SIP services on 192.168.0.0 network (over TCP connection).
 ```
-$ perl sipscan.pl -h 192.168.0.0/24 -proto tcp
+$ python3 sipscan.py -i 192.168.0.0/24 -p tcp
 ```
   * To search SIP services on 192.168.0.0 network (over TLS connection).
 ```
-$ perl sipscan.pl -h 192.168.0.0/24 -proto tls
+$ python3 sipscan.py -i 192.168.0.0/24 -p tls
 ```
   * To search a large range of SIP services (using REGISTER method).
 ```
-$ perl sipscan.pl -h 192.168.0.1-192.168.254.254 -m REGISTER
+$ python3 sipscan.py -i 192.168.0.1-192.168.254.254 -m register
 ```
   * To search a large network range of SIP services on a large port range (using INVITE method).
 ```
-$ perl sipscan.pl -h 192.168.0.1-192.168.254.254 -r 5060-5090 -m INVITE
+$ python3 sipscan.py -i 192.168.0.1-192.168.254.254 -r 5060-5090 -m invite
 ```
-  * If you want to save all operations into a database, you can use -db parameter.
+  * To load one or more IPs, ranges or networks you can write all of then into a file (one per line).
 ```
-$ perl sipscan.pl -h 192.168.0.1 -db
-```
-  * Also you can run it in silent mode.
-```
-$ perl sipscan.pl -h 192.168.0.1 -db -nolog
+$ python3 sipscan.py -f FILE
 ```
   * Maybe 'pplsip' is a known UserAgent and the system automatically blocks the SIP messages. You can change it with a -ua parameter.
 ```
-$ perl sipscan.pl -h 192.168.0.1-192.168.254.254 -ua myUserAgent
+$ python3 sipscan.py -i 192.168.0.1-192.168.254.254 -ua myUserAgent
 ```
 
 # Example #
 ```
-$ perl sipscan.pl -h 192.168.0.0/24 -r 5060-5070
-[+] 192.168.0.51:5060 - Sending OPTIONS 100 => 100
-[-] 401 Unauthorized
-[+] 192.168.0.55:5060 - Sending OPTIONS 100 => 100
-[-] 200 OK
-[+] 192.168.0.54:5060 - Sending OPTIONS 100 => 100
-[-] 483 Too Many Hops
+$ python3 sipscan.py -i 192.168.2.0/24 -p all -r 5060-5080 -th 200
 
-IP address	Port	Proto	User-Agent	                      Web
-==========	====	=====	==========	                      ===
-192.168.0.51    5060    udp	kamailio (4.2.1 (x86_64/linux))
-192.168.0.51    5060    tcp	kamailio (4.2.1 (x86_64/linux))
-192.168.0.55    5060    udp	Asterisk PBX 1.8.13.1~dfsg1-3+deb7u3
-192.168.0.126	5064	udp	Grandstream GXP2130 1.0.9.69	      80/tcp
-192.168.0.153	5060	udp	Fanvil X6 1.4.5 0c383e1eb36c	      80/tcp
+[!] IP/Network: 192.168.2.0/24
+[!] Port range: 5060-5080
+[!] Protocol: UDP, TCP, TLS
+[!] Method to scan: OPTIONS
+[!] Used threads: 200
+
+ --------------------------------------------------------------------------------------
+| IP address    | Port | Proto | Response         | User-Agent                         |
+ --------------------------------------------------------------------------------------
+| 192.168.2.154 | 5080 | UDP   | 200 OK           | Grandstream GXP2100 1.0.8.6        |
+| 192.168.2.203 | 5060 | UDP   | 403 Not relaying | kamailio (5.2.1 (arm6/linux))      |
+| 192.168.2.203 | 5080 | UDP   | 404 Not Found    | Asterisk PBX 16.2.1~dfsg-1+deb10u2 |
+| 192.168.2.235 | 5060 | UDP   | 200 OK           | Grandstream GXP2130 1.0.9.69       |
+| 192.168.2.235 | 5064 | UDP   | 200 OK           | Grandstream GXP2130 1.0.9.69       |
+| 192.168.2.235 | 5080 | UDP   | 200 OK           | Grandstream GXP2130 1.0.9.69       |
+ --------------------------------------------------------------------------------------
 ```
