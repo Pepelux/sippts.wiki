@@ -31,9 +31,9 @@ Extracts SIP Digest authentications from a PCAP file
 # Example #
 
 ```
-$ python3 sipdump.py -f ../voipbox/tmp/captura3.pcap -o data.txt
+$ python3 sipdump.py -f captura3.pcap -o data.txt
 
-[!] Input file: ../voipbox/tmp/captura3.pcap ...
+[!] Input file: captura3.pcap ...
 [!] Output file: data.txt ...
 
 
