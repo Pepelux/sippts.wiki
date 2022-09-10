@@ -1,6 +1,7 @@
 Extracts SIP Digest authentications from a PCAP file.
 
 # Usage #
+```
 $ python3 sipdump.py -h
 
 usage: sipdump.py [-h] -f FILE -o OFILE
