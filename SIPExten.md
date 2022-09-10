@@ -52,7 +52,8 @@ optional arguments:
 
 
 Identifies extensions on a SIP server. Also tells you if the extension line requires authentication
-or not. Sipexten uses multithread and can check several IPs and port ranges.```
+or not. Sipexten uses multithread and can check several IPs and port ranges.
+```
 
 # Example #
 ```
