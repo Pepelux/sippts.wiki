@@ -17,6 +17,22 @@ Sipexten allows us to:
 ```
 $ python3 sipexten.py -h
 
+usage: sipexten.py [-h] -i IPADDR [-r REMOTE_PORT] [-e EXTEN] [-pr PREFIX] [-p PROTO] [-m METHOD] [-d DOMAIN] [-cd CONTACT_DOMAIN] [-fu FROM_USER] [-ua USER_AGENT]
+                   [-th THREADS] [-v] [-vv]
+
+
+░██████╗██╗██████╗░  ███████╗██╗░░██╗████████╗███████╗███╗░░██╗
+██╔════╝██║██╔══██╗  ██╔════╝╚██╗██╔╝╚══██╔══╝██╔════╝████╗░██║
+╚█████╗░██║██████╔╝  █████╗░░░╚███╔╝░░░░██║░░░█████╗░░██╔██╗██║
+░╚═══██╗██║██╔═══╝░  ██╔══╝░░░██╔██╗░░░░██║░░░██╔══╝░░██║╚████║
+██████╔╝██║██║░░░░░  ███████╗██╔╝╚██╗░░░██║░░░███████╗██║░╚███║
+╚═════╝░╚═╝╚═╝░░░░░  ╚══════╝╚═╝░░╚═╝░░░╚═╝░░░╚══════╝╚═╝░░╚══╝
+
+    █▀█ █▀▀ █▀█ █▀▀ █░░ █░█ ▀▄▀
+BY  █▀▀ ██▄ █▀▀ ██▄ █▄▄ █▄█ █░█
+
+ -= Identify extensions on a PBX =-
+
 optional arguments:
   -h, --help                                      show this help message and exit
   -i IPADDR, --ip IPADDR                          Target IP address
@@ -33,4 +49,30 @@ optional arguments:
   -th THREADS, --threads THREADS                  Number of threads (default: 100)
   -v, --verbose                                   Increase verbosity
   -vv, --more_verbose                             Increase more verbosity
+
+
+Identifies extensions on a SIP server. Also tells you if the extension line requires authentication
+or not. Sipexten uses multithread and can check several IPs and port ranges.```
+
+# Example #
+```
+$ python3 sipexten.py -i 192.168.2.203 -r 5080 -e 100-200
+
+[!] IP/Network: 192.168.2.203
+[!] Port: 5080
+[!] Exten range: 100-200
+[!] Protocol: UDP
+[!] Method to scan: REGISTER
+[!] Total threads: 100
+
+ --------------------------------------------------------------------------------------------------
+| IP address    | Port | Proto | Extension | Response         | User-Agent                         |
+ --------------------------------------------------------------------------------------------------
+| 192.168.2.203 | 5080 | UDP   | 100       | 401 Unauthorized | Asterisk PBX 16.2.1~dfsg-1+deb10u2 |
+| 192.168.2.203 | 5080 | UDP   | 101       | 401 Unauthorized | Asterisk PBX 16.2.1~dfsg-1+deb10u2 |
+| 192.168.2.203 | 5080 | UDP   | 102       | 403 Forbidden    | Asterisk PBX 16.2.1~dfsg-1+deb10u2 |
+| 192.168.2.203 | 5080 | UDP   | 103       | 401 Unauthorized | Asterisk PBX 16.2.1~dfsg-1+deb10u2 |
+| 192.168.2.203 | 5080 | UDP   | 104       | 401 Unauthorized | Asterisk PBX 16.2.1~dfsg-1+deb10u2 |
+| 192.168.2.203 | 5080 | UDP   | 105       | 401 Unauthorized | Asterisk PBX 16.2.1~dfsg-1+deb10u2 |
+ --------------------------------------------------------------------------------------------------
 ```
