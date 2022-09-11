@@ -6,7 +6,7 @@ Sipexten allows us to:
   * Identify extensions on a SIP server.
   * Scan large ranges of networks.
   * Scan large ranges of extensions.
-  * Connect over UDP, TCP or TLS protocol.
+  * Connection via UDP, TCP or TLS protocol.
   * It tells you if the extension line requires authentication or not.
   * Analyze responses using verbose mode.
   * Allow us to customize the UserAgent.
@@ -49,7 +49,7 @@ optional arguments:
   -th THREADS, --threads THREADS                  Number of threads (default: 100)
   -v, --verbose                                   Increase verbosity
   -vv, --more_verbose                             Increase more verbosity
-
+  --nocolor                                       Show result without colors
 
 Identifies extensions on a SIP server. Also tells you if the extension line requires authentication
 or not. Sipexten uses multithread and can check several IPs and port ranges.
