@@ -7,7 +7,7 @@ Sipscan tries, by default, to connect over the UDP, TCP and TLS protocols. You c
 
 Sipscan allows us to:
   * Identify PBX servers and SIP devices (SIP proxy, PBX, phone, gateway, etc).
-  * Connect over UDP, TCP or TLS protocol.
+  * Connection via UDP, TCP or TLS protocol.
   * Test over UDP, TCP and TLS at the same time.
   * Use different methods like REGISTER, INVITE or OPTIONS.
   * Scan large ranges of networks.
@@ -63,7 +63,7 @@ optional arguments:
   -f FILE, --file FILE                            File with several IPs or network ranges
 
 
-Fast SIP scanner using multithread. Sipscan can check several IPs and port ranges. It works with
+Fast SIP scanner using multithread. SipScan can check several IPs and port ranges. It works with
 UDP, TCP and TLS protocols.
 ```
 
