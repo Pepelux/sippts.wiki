@@ -5,7 +5,7 @@ Siprcrack allows us to:
   * Test remotely a list of users and passwords using REGISTER method.
   * Test users and passwords on a network range.
   * Use a prefix for extensions range (maybe user and extension is not the same).
-  * Connect over UDP, TCP or TLS protocol.
+  * Connection via UDP, TCP or TLS protocol.
   * Resume a previous session.
   * Analyze responses using verbose mode.
   * Allow us to customize the UserAgent.
