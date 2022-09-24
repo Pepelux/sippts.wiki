@@ -78,6 +78,7 @@ $ python3 sipscan.py -i 192.168.0.1
   * To search SIP services on 192.168.0.0 network (over TLS connection).
 ```
 $ python3 sipscan.py -i 192.168.0.0/24 -p tls
+$ python3 sipscan.py -i 192.168.0.0-192.168.0.255 -p tls
 ```
   * To search several IPs (using REGISTER method).
 ```
