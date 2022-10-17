@@ -21,21 +21,21 @@ Sipscan allows us to:
 # Usage #
 ```
 $ ./sipscan.py -h
+
 usage: sipscan.py [-h] [-i IPADDR] [-r REMOTE_PORT] [-p PROTO] [-m METHOD] [-d DOMAIN] [-cd CONTACT_DOMAIN] [-fn FROM_NAME] [-fu FROM_USER] [-fd FROM_DOMAIN] [-tn TO_NAME]
-                  [-tu TO_USER] [-td TO_DOMAIN] [-ua USER_AGENT] [-th THREADS] [-ping] [-v] [-vv] [-f FILE] [--nocolor] [-o OFILE] [-fp]
+                  [-tu TO_USER] [-td TO_DOMAIN] [-ua USER_AGENT] [-th THREADS] [-ping] [-v] [-vv] [-f FILE] [-nocolor] [-o OFILE] [-fp] [-random]
 
+☎️  SIPPTS BY 🅿 🅴 🅿 🅴 🅻 🆄 🆇
 
-░██████╗██╗██████╗░  ░██████╗░█████╗░░█████╗░███╗░░██╗
-██╔════╝██║██╔══██╗  ██╔════╝██╔══██╗██╔══██╗████╗░██║
-╚█████╗░██║██████╔╝  ╚█████╗░██║░░╚═╝███████║██╔██╗██║
-░╚═══██╗██║██╔═══╝░  ░╚═══██╗██║░░██╗██╔══██║██║╚████║
-██████╔╝██║██║░░░░░  ██████╔╝╚█████╔╝██║░░██║██║░╚███║
-╚═════╝░╚═╝╚═╝░░░░░  ╚═════╝░░╚════╝░╚═╝░░╚═╝╚═╝░░╚══╝
+█████████████████████████████████████████████
+█─▄▄▄▄█▄─▄█▄─▄▄─███─▄▄▄▄█─▄▄▄─██▀▄─██▄─▀█▄─▄█
+█▄▄▄▄─██─███─▄▄▄███▄▄▄▄─█─███▀██─▀─███─█▄▀─██
+▀▄▄▄▄▄▀▄▄▄▀▄▄▄▀▀▀▀▀▄▄▄▄▄▀▄▄▄▄▄▀▄▄▀▄▄▀▄▄▄▀▀▄▄▀
 
-    █▀█ █▀▀ █▀█ █▀▀ █░░ █░█ ▀▄▀
-BY  █▀▀ ██▄ █▀▀ ██▄ █▄▄ █▄█ █░█
+💾 https://github.com/Pepelux/sippts
+🐦 https://twitter.com/pepeluxx
 
- -= SIP scanner =-
+ -= Fast SIP scanner =-
 
 options:
   -h, --help                                      show this help message and exit
@@ -53,14 +53,15 @@ options:
   -tu TO_USER, --to_user TO_USER                  To User (default: 100)
   -td TO_DOMAIN, --to_domain TO_DOMAIN            To Domain. Ex: 10.0.0.1
   -ua USER_AGENT, --user_agent USER_AGENT         User-Agent header (default: pplsip)
-  -th THREADS, --threads THREADS                  Number of threads (default: 100)
+  -th THREADS, --threads THREADS                  Number of threads (default: 200)
   -ping                                           Ping host before scan
   -v, --verbose                                   Increase verbosity
   -vv, --more_verbose                             Increase more verbosity
   -f FILE, --file FILE                            File with several IPs or network ranges
-  --nocolor                                       Show result without colors
-  -o OFILE, --output-file OFILE                   Save data into a log file
+  -nocolor                                        Show result without colors
+  -o OFILE, --output_file OFILE                   Save data into a log file
   -fp                                             Try to fingerprinting
+  -random                                         Randomize target hosts
 
 
 Fast SIP scanner using multithread. Sipscan can check several IPs and port ranges. It works with
