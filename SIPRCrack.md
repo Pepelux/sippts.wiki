@@ -13,28 +13,28 @@ Siprcrack allows us to:
 # Usage #
 ```
 $ python3 siprcrack.py -h
-usage: siprcrack.py [-h] -i IPADDR [-r REMOTE_PORT] -e EXTEN [--user USER] [-pr PREFIX] [-l LENGHT] [-p PROTO] [-d DOMAIN] [-cd CONTACT_DOMAIN] [-ua USER_AGENT] -w WORDLIST
-                    [-th THREADS] [-v] [--nocolor]
 
+usage: siprcrack.py [-h] -i IPADDR [-r REMOTE_PORT] -e EXTEN [-au AUTHUSER] [-pr PREFIX] [-l LENGHT] [-p PROTO] [-d DOMAIN] [-cd CONTACT_DOMAIN] [-ua USER_AGENT] -w WORDLIST
+                    [-th THREADS] [-v] [-nocolor]
 
-░██████╗██╗██████╗░  ██████╗░███████╗███╗░░░███╗░█████╗░████████╗███████╗  ░█████╗░██████╗░░█████╗░░█████╗░██╗░░██╗
-██╔════╝██║██╔══██╗  ██╔══██╗██╔════╝████╗░████║██╔══██╗╚══██╔══╝██╔════╝  ██╔══██╗██╔══██╗██╔══██╗██╔══██╗██║░██╔╝
-╚█████╗░██║██████╔╝  ██████╔╝█████╗░░██╔████╔██║██║░░██║░░░██║░░░█████╗░░  ██║░░╚═╝██████╔╝███████║██║░░╚═╝█████═╝░
-░╚═══██╗██║██╔═══╝░  ██╔══██╗██╔══╝░░██║╚██╔╝██║██║░░██║░░░██║░░░██╔══╝░░  ██║░░██╗██╔══██╗██╔══██║██║░░██╗██╔═██╗░
-██████╔╝██║██║░░░░░  ██║░░██║███████╗██║░╚═╝░██║╚█████╔╝░░░██║░░░███████╗  ╚█████╔╝██║░░██║██║░░██║╚█████╔╝██║░╚██╗
-╚═════╝░╚═╝╚═╝░░░░░  ╚═╝░░╚═╝╚══════╝╚═╝░░░░░╚═╝░╚════╝░░░░╚═╝░░░╚══════╝  ░╚════╝░╚═╝░░╚═╝╚═╝░░╚═╝░╚════╝░╚═╝░░╚═╝
+☎️  SIPPTS BY 🅿 🅴 🅿 🅴 🅻 🆄 🆇
 
-    █▀█ █▀▀ █▀█ █▀▀ █░░ █░█ ▀▄▀
-BY  █▀▀ ██▄ █▀▀ ██▄ █▄▄ █▄█ █░█
+████████████████████████████████████████████████████████████████████████████████████████
+█─▄▄▄▄█▄─▄█▄─▄▄─███▄─▄▄▀█▄─▄▄─█▄─▀█▀─▄█─▄▄─█─▄─▄─█▄─▄▄─███─▄▄▄─█▄─▄▄▀██▀▄─██─▄▄▄─█▄─█─▄█
+█▄▄▄▄─██─███─▄▄▄████─▄─▄██─▄█▀██─█▄█─██─██─███─████─▄█▀███─███▀██─▄─▄██─▀─██─███▀██─▄▀██
+▀▄▄▄▄▄▀▄▄▄▀▄▄▄▀▀▀▀▀▄▄▀▄▄▀▄▄▄▄▄▀▄▄▄▀▄▄▄▀▄▄▄▄▀▀▄▄▄▀▀▄▄▄▄▄▀▀▀▄▄▄▄▄▀▄▄▀▄▄▀▄▄▀▄▄▀▄▄▄▄▄▀▄▄▀▄▄▀
+
+💾 https://github.com/Pepelux/sippts
+🐦 https://twitter.com/pepeluxx
 
  -= Remote password cracker =-
 
-optional arguments:
+options:
   -h, --help                                      show this help message and exit
   -i IPADDR, --ip IPADDR                          Target IP address
   -r REMOTE_PORT, --remote_port REMOTE_PORT       Remote port (default: 5060)
   -e EXTEN, --exten EXTEN                         Extensions to attack. Ex: 100 | 100,102,105 | 100-200 | 100,102,200-300
-  --user USER                                     Force From and To User. Use prefix only for Auth User (not in extension)
+  -au AUTHUSER, --auth-user AUTHUSER              Use a custom SIP Auth User instead the extension
   -pr PREFIX, --prefix PREFIX                     Prefix for auth user, used for authentication
   -l LENGHT, --lenght LENGHT                      Lenght of the extensions (if sett, left padding with 0's
   -p PROTO, --proto PROTO                         Protocol: udp|tcp|tls (default: udp)
@@ -43,9 +43,9 @@ optional arguments:
                                                   Domain or IP address for Contact header. Ex: 10.0.1.2
   -ua USER_AGENT, --user_agent USER_AGENT         User-Agent header (default: pplsip)
   -w WORDLIST, --wordlist WORDLIST                Wordlist for bruteforce
-  -th THREADS, --threads THREADS                  Number of threads (default: 10)
+  -th THREADS, --threads THREADS                  Number of threads (default: 100)
   -v, --verbose                                   Increase verbosity
-  --nocolor                                       Show result without colors
+  -nocolor                                        Show result without colors
 
 
 A password cracker making use of digest authentication. Sipcrack uses multithread and can test
