@@ -2,27 +2,26 @@ Extracts SIP Digest authentications from a PCAP file.
 
 # Usage #
 ```
-$ python3 sipdump.py -h
+$ ./sipdump.py -h
 
 usage: sipdump.py [-h] -f FILE -o OFILE
 
+☎️  SIPPTS BY 🅿 🅴 🅿 🅴 🅻 🆄 🆇
 
-░██████╗██╗██████╗░  ██████╗░██╗░░░██╗███╗░░░███╗██████╗░
-██╔════╝██║██╔══██╗  ██╔══██╗██║░░░██║████╗░████║██╔══██╗
-╚█████╗░██║██████╔╝  ██║░░██║██║░░░██║██╔████╔██║██████╔╝
-░╚═══██╗██║██╔═══╝░  ██║░░██║██║░░░██║██║╚██╔╝██║██╔═══╝░
-██████╔╝██║██║░░░░░  ██████╔╝╚██████╔╝██║░╚═╝░██║██║░░░░░
-╚═════╝░╚═╝╚═╝░░░░░  ╚═════╝░░╚═════╝░╚═╝░░░░░╚═╝╚═╝░░░░░
+██████████████████████████████████████████████
+█─▄▄▄▄█▄─▄█▄─▄▄─███▄─▄▄▀█▄─██─▄█▄─▀█▀─▄█▄─▄▄─█
+█▄▄▄▄─██─███─▄▄▄████─██─██─██─███─█▄█─███─▄▄▄█
+▀▄▄▄▄▄▀▄▄▄▀▄▄▄▀▀▀▀▀▄▄▄▄▀▀▀▄▄▄▄▀▀▄▄▄▀▄▄▄▀▄▄▄▀▀▀
 
-    █▀█ █▀▀ █▀█ █▀▀ █░░ █░█ ▀▄▀
-BY  █▀▀ ██▄ █▀▀ ██▄ █▄▄ █▄█ █░█
+💾 https://github.com/Pepelux/sippts
+🐦 https://twitter.com/pepeluxx
 
  -= SIP Dump =-
 
-optional arguments:
+options:
   -h, --help                     show this help message and exit
   -f FILE, --file FILE           PCAP file to analyze
-  -o OFILE, --output-file OFILE  Save digest to file in SipCrack format
+  -o OFILE, --output_file OFILE  Save digest to file in SipCrack format
 
 
 Extracts SIP Digest authentications from a PCAP file
