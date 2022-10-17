@@ -29,6 +29,10 @@ Sippts is a set of tools to audit VoIP servers and devices using SIP protocol. S
 
 [Click here to read more about SIPSend](https://github.com/Pepelux/sippts/wiki/SIPSend)
 
+  * _**WsSend**_ Allow us to send a customized SIP message over WebSockets and analyze the response.
+
+[Click here to read more about WsSend](https://github.com/Pepelux/sippts/wiki/WsSend)
+
   * _**SipEnumerate**_ Enumerate available methods of a SIP service/server.
 
 [Click here to read more about SIPEnumerate](https://github.com/Pepelux/sippts/wiki/SIPEnumerate)
