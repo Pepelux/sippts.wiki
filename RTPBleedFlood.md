@@ -1,26 +1,26 @@
 # Usage #
 ```
-$ python3 rtpbleedflood.py -h
+$ ./rtpbleedflood.py -h
+usage: rtpbleedflood.py [-h] -i IPADDR -r PORT [-p PAYLOAD] [-v]
 
-usage: rtpbleedflood.py [-h] -i IPADDR -p PORT
+☎️  SIPPTS BY 🅿 🅴 🅿 🅴 🅻 🆄 🆇
 
+█████████████████████████████████████████████████████████████████████████████████
+█▄─▄▄▀█─▄─▄─█▄─▄▄─███▄─▄─▀█▄─▄███▄─▄▄─█▄─▄▄─█▄─▄▄▀███▄─▄▄─█▄─▄███─▄▄─█─▄▄─█▄─▄▄▀█
+██─▄─▄███─████─▄▄▄████─▄─▀██─██▀██─▄█▀██─▄█▀██─██─████─▄████─██▀█─██─█─██─██─██─█
+▀▄▄▀▄▄▀▀▄▄▄▀▀▄▄▄▀▀▀▀▀▄▄▄▄▀▀▄▄▄▄▄▀▄▄▄▄▄▀▄▄▄▄▄▀▄▄▄▄▀▀▀▀▄▄▄▀▀▀▄▄▄▄▄▀▄▄▄▄▀▄▄▄▄▀▄▄▄▄▀▀
 
-██████╗░████████╗██████╗░  ██████╗░██╗░░░░░███████╗███████╗██████╗░  ███████╗██╗░░░░░░█████╗░░█████╗░██████╗░
-██╔══██╗╚══██╔══╝██╔══██╗  ██╔══██╗██║░░░░░██╔════╝██╔════╝██╔══██╗  ██╔════╝██║░░░░░██╔══██╗██╔══██╗██╔══██╗
-██████╔╝░░░██║░░░██████╔╝  ██████╦╝██║░░░░░█████╗░░█████╗░░██║░░██║  █████╗░░██║░░░░░██║░░██║██║░░██║██║░░██║
-██╔══██╗░░░██║░░░██╔═══╝░  ██╔══██╗██║░░░░░██╔══╝░░██╔══╝░░██║░░██║  ██╔══╝░░██║░░░░░██║░░██║██║░░██║██║░░██║
-██║░░██║░░░██║░░░██║░░░░░  ██████╦╝███████╗███████╗███████╗██████╔╝  ██║░░░░░███████╗╚█████╔╝╚█████╔╝██████╔╝
-╚═╝░░╚═╝░░░╚═╝░░░╚═╝░░░░░  ╚═════╝░╚══════╝╚══════╝╚══════╝╚═════╝░  ╚═╝░░░░░╚══════╝░╚════╝░░╚════╝░╚═════╝░
-
-    █▀█ █▀▀ █▀█ █▀▀ █░░ █░█ ▀▄▀
-BY  █▀▀ ██▄ █▀▀ ██▄ █▄▄ █▄█ █░█
+💾 https://github.com/Pepelux/sippts
+🐦 https://twitter.com/pepeluxx
 
  -= Exploit the RTP Bleed vulnerability sending RTP streams =-
 
-optional arguments:
-  -h, --help              show this help message and exit
-  -i IPADDR, --ip IPADDR  Target IP address
-  -p PORT, --port PORT    Port number to flood
+options:
+  -h, --help                     show this help message and exit
+  -i IPADDR, --ip IPADDR         Target IP address
+  -r PORT, --remote_port PORT    Port number to flood
+  -p PAYLOAD, --payload PAYLOAD  Codec payload (default: 0)
+  -v, --verbose                  Increase verbosity
 
 
 The RTP bleed Bug is a serious vulnerability in a number of RTP proxies. This weakness allows
@@ -33,7 +33,7 @@ More info about the vulnerability: https://www.rtpbleed.com/
 
 # Example #
 ```
-$ python3 rtpbleedflood.py -i 192.168.1.1 -p 10070
+$ python3 rtpbleedflood.py -i 192.168.1.1 -p 10070 -v
 
 [!] Target IP: 192.168.1.1
 [!] Target port: 10070
