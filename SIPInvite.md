@@ -38,22 +38,22 @@ SipINVITE                     SIP Server                      Phone1            
 $ python3 sipinvite.py -h
 
 usage: sipinvite.py [-h] -i IPADDR [-r RPORT] [-p PROTO] [-d DOMAIN] [-cd CONTACT_DOMAIN] [-fn FROM_NAME] [-fu FROM_USER] [-fd FROM_DOMAIN] [-tn TO_NAME] [-tu TO_USER]
-                    [-td TO_DOMAIN] [-t TRANSFER_NUMBER] [--user USER] [--pass PWD] [-ua USER_AGENT] [--no-sdp] [-v]
+                    [-td TO_DOMAIN] [-t TRANSFER_NUMBER] [--user USER] [--pass PWD] [-ua USER_AGENT] [--local-ip LOCALIP] [-th THREADS] [--no-sdp] [-v] [--sdes] [-nocolor]
+                    [-o OFILE]
 
+☎️  SIPPTS BY 🅿 🅴 🅿 🅴 🅻 🆄 🆇
 
-░██████╗██╗██████╗░  ██╗███╗░░██╗██╗░░░██╗██╗████████╗███████╗
-██╔════╝██║██╔══██╗  ██║████╗░██║██║░░░██║██║╚══██╔══╝██╔════╝
-╚█████╗░██║██████╔╝  ██║██╔██╗██║╚██╗░██╔╝██║░░░██║░░░█████╗░░
-░╚═══██╗██║██╔═══╝░  ██║██║╚████║░╚████╔╝░██║░░░██║░░░██╔══╝░░
-██████╔╝██║██║░░░░░  ██║██║░╚███║░░╚██╔╝░░██║░░░██║░░░███████╗
-╚═════╝░╚═╝╚═╝░░░░░  ╚═╝╚═╝░░╚══╝░░░╚═╝░░░╚═╝░░░╚═╝░░░╚══════╝
+█████████████████████████████████████████████████████
+█─▄▄▄▄█▄─▄█▄─▄▄─███▄─▄█▄─▀█▄─▄█▄─█─▄█▄─▄█─▄─▄─█▄─▄▄─█
+█▄▄▄▄─██─███─▄▄▄████─███─█▄▀─███▄▀▄███─████─████─▄█▀█
+▀▄▄▄▄▄▀▄▄▄▀▄▄▄▀▀▀▀▀▄▄▄▀▄▄▄▀▀▄▄▀▀▀▄▀▀▀▄▄▄▀▀▄▄▄▀▀▄▄▄▄▄▀
 
-    █▀█ █▀▀ █▀█ █▀▀ █░░ █░█ ▀▄▀
-BY  █▀▀ ██▄ █▀▀ ██▄ █▄▄ █▄█ █░█
+💾 https://github.com/Pepelux/sippts
+🐦 https://twitter.com/pepeluxx
 
  -= SIP Invite attack =-
 
-optional arguments:
+options:
   -h, --help                                      show this help message and exit
   -i IPADDR, --ip IPADDR                          Target IP address
   -r RPORT, --remote_port RPORT                   Remote port (default: 5060)
@@ -62,18 +62,23 @@ optional arguments:
   -cd CONTACT_DOMAIN, --contact_domain CONTACT_DOMAIN
                                                   Domain or IP address for Contact header. Ex: 10.0.1.2
   -fn FROM_NAME, --from_name FROM_NAME            From Name. Ex: Bob
-  -fu FROM_USER, --from_user FROM_USER            From User (default: 100)
+  -fu FROM_USER, --from-user FROM_USER            Origin numbers to call (From). Ex: 100 | 100,102,105 | 100000000-199999999
   -fd FROM_DOMAIN, --from_domain FROM_DOMAIN      From Domain. Ex: 10.0.0.1
   -tn TO_NAME, --to_name TO_NAME                  To Name. Ex: Alice
-  -tu TO_USER, --to_user TO_USER                  To User (default: 100)
+  -tu TO_USER, --to-user TO_USER                  Destination numbers to call (To). Ex: 100 | 100,102,105 | 100000000-199999999
   -td TO_DOMAIN, --to_domain TO_DOMAIN            To Domain. Ex: 10.0.0.1
   -t TRANSFER_NUMBER, --transfer TRANSFER_NUMBER  Phone number to transfer the call
   --user USER                                     Authentication user
   --pass PWD                                      Authentication password
   -ua USER_AGENT, --user_agent USER_AGENT         User-Agent header (default: pplsip)
+  --local-ip LOCALIP                              Set local IP address (by default try to get it)
+  -th THREADS, --threads THREADS                  Number of threads (default: 200)
   --no-sdp                                        Do not send SDP (by default is included)
   -v, --verbose                                   Increase verbosity
-  --nocolor                                       Show result without colors
+  --sdes                                          Use SDES in SDP protocol
+  -nocolor                                        Show result without colors
+  -o OFILE, --output_file OFILE                   Save data into a log file
+
 
 Checks if a server allow us to make calls without authentication. If the SIP server has a bad
 configuration, it will allow us to make calls to external numbers. Also it can allow us to transfer
