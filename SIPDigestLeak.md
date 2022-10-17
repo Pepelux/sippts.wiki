@@ -21,24 +21,24 @@ Script                                                         Phone
 $ python3 sipdigestleak.py -h
 
 usage: sipdigestleak.py [-h] [-i IPADDR] [-r RPORT] [-p PROTO] [-d DOMAIN] [-cd CONTACT_DOMAIN] [-fn FROM_NAME] [-fu FROM_USER] [-fd FROM_DOMAIN] [-tn TO_NAME] [-tu TO_USER]
-                        [-td TO_DOMAIN] [-ua USER_AGENT] [-o OFILE]
+                        [-td TO_DOMAIN] [-ua USER_AGENT] [-o OFILE] [--local-ip LOCALIP] [--user USER] [--pass PWD] [--auth AUTH] [--sdp] [--sdes] [-v] [-f FILE] [-l LFILE]
+                        [-ping]
 
+☎️  SIPPTS BY 🅿 🅴 🅿 🅴 🅻 🆄 🆇
 
-░██████╗██╗██████╗░  ██████╗░██╗░██████╗░███████╗░██████╗████████╗  ██╗░░░░░███████╗░█████╗░██╗░░██╗
-██╔════╝██║██╔══██╗  ██╔══██╗██║██╔════╝░██╔════╝██╔════╝╚══██╔══╝  ██║░░░░░██╔════╝██╔══██╗██║░██╔╝
-╚█████╗░██║██████╔╝  ██║░░██║██║██║░░██╗░█████╗░░╚█████╗░░░░██║░░░  ██║░░░░░█████╗░░███████║█████═╝░
-░╚═══██╗██║██╔═══╝░  ██║░░██║██║██║░░╚██╗██╔══╝░░░╚═══██╗░░░██║░░░  ██║░░░░░██╔══╝░░██╔══██║██╔═██╗░
-██████╔╝██║██║░░░░░  ██████╔╝██║╚██████╔╝███████╗██████╔╝░░░██║░░░  ███████╗███████╗██║░░██║██║░╚██╗
-╚═════╝░╚═╝╚═╝░░░░░  ╚═════╝░╚═╝░╚═════╝░╚══════╝╚═════╝░░░░╚═╝░░░  ╚══════╝╚══════╝╚═╝░░╚═╝╚═╝░░╚═╝
+█████████████████████████████████▀█████████████████████████████████████████████
+█─▄▄▄▄█▄─▄█▄─▄▄─███▄─▄▄▀█▄─▄█─▄▄▄▄█▄─▄▄─█─▄▄▄▄█─▄─▄─███▄─▄███▄─▄▄─██▀▄─██▄─█─▄█
+█▄▄▄▄─██─███─▄▄▄████─██─██─██─██▄─██─▄█▀█▄▄▄▄─███─██████─██▀██─▄█▀██─▀─███─▄▀██
+▀▄▄▄▄▄▀▄▄▄▀▄▄▄▀▀▀▀▀▄▄▄▄▀▀▄▄▄▀▄▄▄▄▄▀▄▄▄▄▄▀▄▄▄▄▄▀▀▄▄▄▀▀▀▀▄▄▄▄▄▀▄▄▄▄▄▀▄▄▀▄▄▀▄▄▀▄▄▀
 
-    █▀█ █▀▀ █▀█ █▀▀ █░░ █░█ ▀▄▀
-BY  █▀▀ ██▄ █▀▀ ██▄ █▄▄ █▄█ █░█
+💾 https://github.com/Pepelux/sippts
+🐦 https://twitter.com/pepeluxx
 
  -= Exploit the SIP Digest Leak vulnerability =-
 
-optional arguments:
+options:
   -h, --help                                      show this help message and exit
-  -i IPADDR, --ip IPADDR                          Target IP address
+  -i IPADDR, --ip IPADDR                          Host/IP address/network (ex: mysipserver.com | 192.168.0.10 | 192.168.0.0/24)
   -r RPORT, --remote_port RPORT                   Remote port (default: 5060)
   -p PROTO, --proto PROTO                         Protocol: udp|tcp (default: udp)
   -d DOMAIN, --domain DOMAIN                      SIP Domain or IP address. Ex: my.sipserver.com (default: target IP address)
@@ -51,7 +51,17 @@ optional arguments:
   -tu TO_USER, --to_user TO_USER                  To User (default: 100)
   -td TO_DOMAIN, --to_domain TO_DOMAIN            To Domain. Ex: 10.0.0.1
   -ua USER_AGENT, --user_agent USER_AGENT         User-Agent header (default: pplsip)
-  -o OFILE, --output-file OFILE                   Save digest to file in SipCrack format
+  -o OFILE, --output_file OFILE                   Save digest to file in SipCrack format
+  --local-ip LOCALIP                              Set local IP address (by default try to get it)
+  --user USER                                     Authentication user
+  --pass PWD                                      Authentication password
+  --auth AUTH                                     Authentication mode [www|proxy] (default: www)
+  --sdp                                           Send SDP in INVITE messages
+  --sdes                                          Send SDES in SDP
+  -v, --verbose                                   Increase verbosity
+  -f FILE, --file FILE                            File with several IPs (format: ip:port/proto ... one per line)
+  -l LFILE, --log_file LFILE                      Save result into a file
+  -ping                                           Ping host before send attack
 
 
 The SIP Digest Leak is a vulnerability that affects a large number of SIP Phones, including both hardware
