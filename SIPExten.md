@@ -18,22 +18,21 @@ Sipexten allows us to:
 $ python3 sipexten.py -h
 
 usage: sipexten.py [-h] -i IPADDR [-r REMOTE_PORT] [-e EXTEN] [-pr PREFIX] [-p PROTO] [-m METHOD] [-d DOMAIN] [-cd CONTACT_DOMAIN] [-fu FROM_USER] [-ua USER_AGENT]
-                   [-th THREADS] [-v] [-vv]
+                   [-th THREADS] [-v] [-vv] [-nocolor]
 
+☎️  SIPPTS BY 🅿 🅴 🅿 🅴 🅻 🆄 🆇
 
-░██████╗██╗██████╗░  ███████╗██╗░░██╗████████╗███████╗███╗░░██╗
-██╔════╝██║██╔══██╗  ██╔════╝╚██╗██╔╝╚══██╔══╝██╔════╝████╗░██║
-╚█████╗░██║██████╔╝  █████╗░░░╚███╔╝░░░░██║░░░█████╗░░██╔██╗██║
-░╚═══██╗██║██╔═══╝░  ██╔══╝░░░██╔██╗░░░░██║░░░██╔══╝░░██║╚████║
-██████╔╝██║██║░░░░░  ███████╗██╔╝╚██╗░░░██║░░░███████╗██║░╚███║
-╚═════╝░╚═╝╚═╝░░░░░  ╚══════╝╚═╝░░╚═╝░░░╚═╝░░░╚══════╝╚═╝░░╚══╝
+███████████████████████████████████████████████████
+█─▄▄▄▄█▄─▄█▄─▄▄─███▄─▄▄─█▄─▀─▄█─▄─▄─█▄─▄▄─█▄─▀█▄─▄█
+█▄▄▄▄─██─███─▄▄▄████─▄█▀██▀─▀████─████─▄█▀██─█▄▀─██
+▀▄▄▄▄▄▀▄▄▄▀▄▄▄▀▀▀▀▀▄▄▄▄▄▀▄▄█▄▄▀▀▄▄▄▀▀▄▄▄▄▄▀▄▄▄▀▀▄▄▀
 
-    █▀█ █▀▀ █▀█ █▀▀ █░░ █░█ ▀▄▀
-BY  █▀▀ ██▄ █▀▀ ██▄ █▄▄ █▄█ █░█
+💾 https://github.com/Pepelux/sippts
+🐦 https://twitter.com/pepeluxx
 
  -= Identify extensions on a PBX =-
 
-optional arguments:
+options:
   -h, --help                                      show this help message and exit
   -i IPADDR, --ip IPADDR                          Target IP address
   -r REMOTE_PORT, --remote_port REMOTE_PORT       Remote port (default: 5060)
@@ -46,10 +45,11 @@ optional arguments:
                                                   Domain or IP address for Contact header. Ex: 10.0.1.2
   -fu FROM_USER, --from_user FROM_USER            From User (default: 100)
   -ua USER_AGENT, --user_agent USER_AGENT         User-Agent header (default: pplsip)
-  -th THREADS, --threads THREADS                  Number of threads (default: 100)
+  -th THREADS, --threads THREADS                  Number of threads (default: 200)
   -v, --verbose                                   Increase verbosity
   -vv, --more_verbose                             Increase more verbosity
-  --nocolor                                       Show result without colors
+  -nocolor                                        Show result without colors
+
 
 Identifies extensions on a SIP server. Also tells you if the extension line requires authentication
 or not. Sipexten uses multithread and can check several IPs and port ranges.
