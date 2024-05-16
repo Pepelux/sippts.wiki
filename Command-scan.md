@@ -1,9 +1,9 @@
-Sipscan is a very fast scanner for SIP services over UDP, TCP or TLS. It uses multithread and can scan large ranges of networks.
+Scan is a very fast scanner for SIP services over UDP, TCP or TLS. It uses multithread and can scan large ranges of networks.
 
 # Features #
-Sipscan works sending and waiting well-formed SIP packages. It is posible to scan several IP addresses or network ranges, over UDP, TCP or TLS.
+Scan works sending and waiting well-formed SIP packages. It is posible to scan several IP addresses or network ranges, over UDP, TCP or TLS.
 
-Sipscan allows us to:
+Scan allows us to:
   * Identify PBX servers and SIP devices (SIP proxy, PBX, phone, gateway, SBC, etc).
   * Connection via UDP, TCP or TLS protocol.
   * Test over UDP, TCP and TLS at the same time.
@@ -61,7 +61,7 @@ options:
   -random                                         Randomize target hosts
 
 
-Fast SIP scanner using multithread. Sipscan can check several IPs and port ranges. It works with
+Fast SIP scanner using multithread. Scan can check several IPs and port ranges. It works with
 UDP, TCP and TLS protocols.
 ```
 
