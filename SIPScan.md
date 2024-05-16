@@ -67,37 +67,37 @@ UDP, TCP and TLS protocols.
 
   * To search SIP services on a simple IP address, for example 192.168.0.1 port 5060 (using OPTIONS method).
 ```
-$ python3 sipscan.py -i 192.168.0.1
+$ sippts scan -i 192.168.0.1
 ```
   * To search SIP services on a simple IP address, for example 192.168.0.1 port 5060 (using OPTIONS method).
 ```
-$ python3 sipscan.py -i 192.168.0.1
+$ sippts scan -i 192.168.0.1
 ```
   * To search SIP services on 192.168.0.0 network (over TLS connection).
 ```
-$ python3 sipscan.py -i 192.168.0.0/24 -p tls
-$ python3 sipscan.py -i 192.168.0.0-192.168.0.255 -p tls
+$ sippts scan -i 192.168.0.0/24 -p tls
+$ sippts scan -i 192.168.0.0-192.168.0.255 -p tls
 ```
   * To search several IPs (using REGISTER method).
 ```
-$ python3 sipscan.py -i 192.168.0.1,192.168.0.2,192.168.2.0/24 -m register
+$ sippts scan -i 192.168.0.1,192.168.0.2,192.168.2.0/24 -m register
 ```
   * To search several IPs and a large network range of SIP services on a large port range (using INVITE method).
 ```
-$ python3 sipscan.py -i 192.168.0.1,192.168.0.2,192.168.2.0/24 -r 5060-5090 -m invite
+$ sippts scan -i 192.168.0.1,192.168.0.2,192.168.2.0/24 -r 5060-5090 -m invite
 ```
   * To load one or more IPs, ranges or networks you can write all of then into a file (one per line).
 ```
-$ python3 sipscan.py -f mydatafile.txt
+$ sippts scan -f mydatafile.txt
 ```
   * Maybe 'pplsip' is a known User-Agent and the system automatically blocks the SIP messages. You can change it with a -ua parameter.
 ```
-$ python3 sipscan.py -i 192.168.0.0/16 -ua myCustomUserAgent
+$ sippts scan -i 192.168.0.0/16 -ua myCustomUserAgent
 ```
 
 # Examples #
 ```
-$ ./sipscan.py -i 192.168.2.0/24 -p all -r 5060-5080 -th 200 -ua Cisco
+$ sippts scan -i 192.168.2.0/24 -p all -r 5060-5080 -th 200 -ua Cisco
 
 [!] IP/Network: 192.168.2.0/24
 [!] Port range: 5060-5080
@@ -122,7 +122,7 @@ $ ./sipscan.py -i 192.168.2.0/24 -p all -r 5060-5080 -th 200 -ua Cisco
 ```
 
 ```
-$ ./sipscan.py -i 192.168.2.203 -ua Cisco -fp
+$ sippts scan -i 192.168.2.203 -ua Cisco -fp
 [!] IP/Network: 192.168.2.203
 [!] Port range: 5060
 [!] Protocol: UDP
@@ -135,4 +135,37 @@ $ ./sipscan.py -i 192.168.2.203 -ua Cisco -fp
  ------------------------------------------------------------------------------------------------------------
 | 192.168.2.203 | 5060 | UDP   | 200 Keepalive | kamailio (5.2.1 (arm6/linux)) | Server | Kamailio SIP Proxy |
  ------------------------------------------------------------------------------------------------------------
+```
+
+```
+$ sippts scan -i 192.168.2.203 -ua Cisco -fp -cve
+[!] IP/Network: 192.168.2.203
+[!] Port range: 5060
+[!] Protocol: UDP
+[!] Method to scan: OPTIONS
+[!] Customized User-Agent: Cisco
+[!] Used threads: 1
+
+ ------------------------------------------------------------------------------------------------------------
+| IP address    | Port | Proto | Response      | User-Agent                    | Type   | Fingerprinting     |
+ ------------------------------------------------------------------------------------------------------------
+| 192.168.2.203 | 5060 | UDP   | 200 Keepalive | kamailio (5.2.1 (arm6/linux)) | Server | Kamailio SIP Proxy |
+ ------------------------------------------------------------------------------------------------------------
+
+ ----------------------------------------------------------------------------------------------------------------------------------------------------
+| Potential known vulnerabilities                                                                                                                    |
+ ----------------------------------------------------------------------------------------------------------------------------------------------------
+| Device   | Version              | CVE            | Type                                            | URL                                           |
+ ----------------------------------------------------------------------------------------------------------------------------------------------------
+| kamailio | 4.0.1-1              | cve-2013-7426  | insecure temporary file vulnerability           | https://www.cvedetails.com/cve/cve-2013-7426  |
+| kamailio | <= 4.2.8             | cve-2015-1590  | kamcmd vulnerability                            | https://www.cvedetails.com/cve/cve-2015-1590  |
+| kamailio | <= 4.2.0-1.1         | cve-2015-1591  | privilege escalation                            | https://www.cvedetails.com/cve/cve-2015-1591  |
+| kamailio | <= 4.3.4             | cve-2016-2385  | denial of service (dos)                         | https://www.cvedetails.com/cve/cve-2016-2385  |
+| kamailio | < 5.0.7              | cve-2018-14767 | denial of service (dos)                         | https://www.cvedetails.com/cve/cve-2018-14767 |
+| kamailio | >= 5.1.0 and < 5.1.4 | cve-2018-14767 | denial of service (dos)                         | https://www.cvedetails.com/cve/cve-2018-14767 |
+| kamailio | < 5.0.7              | cve-2018-16657 | denial of service (dos)                         | https://www.cvedetails.com/cve/cve-2018-16657 |
+| kamailio | >= 5.1.0 and < 5.1.4 | cve-2018-16657 | denial of service (dos)                         | https://www.cvedetails.com/cve/cve-2018-16657 |
+| kamailio | < 5.5.0              | cve-2020-27507 | denial of service (dos)                         | https://www.cvedetails.com/cve/cve-2020-27507 |
+| kamailio | < 5.4.0              | cve-2020-28361 | bypass of a header-removal protection mechanism | https://www.cvedetails.com/cve/cve-2020-28361 |
+ ----------------------------------------------------------------------------------------------------------------------------------------------------
 ```
