@@ -1,7 +1,7 @@
-Sipexten identifies extensions on a SIP server. Sipexten can check large network and port ranges.
+Command exten identifies extensions on a SIP server. Sipexten can check large network and port ranges.
 
 # Features #
-Sipexten allows us to:
+exten allows us to:
 
   * Identify extensions on a SIP server.
   * Scan large ranges of networks.
@@ -15,10 +15,7 @@ Sipexten allows us to:
 
 # Usage #
 ```
-$ python3 sipexten.py -h
-
-usage: sipexten.py [-h] -i IPADDR [-r REMOTE_PORT] [-e EXTEN] [-pr PREFIX] [-p PROTO] [-m METHOD] [-d DOMAIN] [-cd CONTACT_DOMAIN] [-fu FROM_USER] [-ua USER_AGENT]
-                   [-th THREADS] [-v] [-vv] [-nocolor]
+$ sippts exten -h
 
 ☎️  SIPPTS BY 🅿 🅴 🅿 🅴 🅻 🆄 🆇
 
@@ -57,7 +54,7 @@ or not. Sipexten uses multithread and can check several IPs and port ranges.
 
 # Example #
 ```
-$ python3 sipexten.py -i 192.168.2.203 -r 5080 -e 100-200
+$ sippts exten -i 192.168.2.203 -r 5080 -e 100-200
 
 [!] IP/Network: 192.168.2.203
 [!] Port: 5080
