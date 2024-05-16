@@ -20,10 +20,7 @@ Sipscan allows us to:
 
 # Usage #
 ```
-$ ./sipscan.py -h
-
-usage: sipscan.py [-h] [-i IPADDR] [-r REMOTE_PORT] [-p PROTO] [-m METHOD] [-d DOMAIN] [-cd CONTACT_DOMAIN] [-fn FROM_NAME] [-fu FROM_USER] [-fd FROM_DOMAIN] [-tn TO_NAME]
-                  [-tu TO_USER] [-td TO_DOMAIN] [-ua USER_AGENT] [-th THREADS] [-ping] [-v] [-vv] [-f FILE] [-nocolor] [-o OFILE] [-fp] [-random]
+$ sippts scan -h
 
 ☎️  SIPPTS BY 🅿 🅴 🅿 🅴 🅻 🆄 🆇
 
