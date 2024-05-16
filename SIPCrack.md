@@ -1,38 +1,30 @@
-SIP Digest Crack is a tool to crack the digest authentications within the SIP protocol.
+_SIPPTS dcrack_ is a tool to crack the digest authentications within the SIP protocol.
 
 # Usage #
 ```
-$ ./sipcrack.py -h
+$ sippts dcrack -h
 
-usage: sipcrack.py [-h] [-w WORDLIST] [-bf] [-p PREFIX] [-s SUFFIX] [-v] -f FILE [-charset CHARSET] [-min MIN] [-max MAX]
+Wordlist:
+  -w FILE           Wordlist for bruteforce
 
-☎️  SIPPTS BY 🅿 🅴 🅿 🅴 🅻 🆄 🆇
+Bruteforce:
+  -bf               Bruteforce password
+  -charset CHARSET  Charset for bruteforce (default: printable)
+  -min NUMBER       Min length for bruteforce (default: 1)
+  -max NUMBER       Max length for bruteforce (default: 8)
 
-█████████████████████████████████▀███████████████████████████████████████████████████
-█─▄▄▄▄█▄─▄█▄─▄▄─███▄─▄▄▀█▄─▄█─▄▄▄▄█▄─▄▄─█─▄▄▄▄█─▄─▄─███─▄▄▄─█▄─▄▄▀██▀▄─██─▄▄▄─█▄─█─▄█
-█▄▄▄▄─██─███─▄▄▄████─██─██─██─██▄─██─▄█▀█▄▄▄▄─███─█████─███▀██─▄─▄██─▀─██─███▀██─▄▀██
-▀▄▄▄▄▄▀▄▄▄▀▄▄▄▀▀▀▀▀▄▄▄▄▀▀▄▄▄▀▄▄▄▄▄▀▄▄▄▄▄▀▄▄▄▄▄▀▀▄▄▄▀▀▀▀▄▄▄▄▄▀▄▄▀▄▄▀▄▄▀▄▄▀▄▄▄▄▄▀▄▄▀▄▄▀
+Log:
+  -f FILE           SipCrack format file with SIP Digest hashes
+  -v                Increase verbosity
 
-💾 https://github.com/Pepelux/sippts
-🐦 https://twitter.com/pepeluxx
-
- -= SIP digest authentication cracking =-
-
-options:
-  -h, --help                        show this help message and exit
-  -w WORDLIST, --wordlist WORDLIST  Wordlist for bruteforce
-  -bf, --bruteforce                 Bruteforce password
-  -p PREFIX, --prefix PREFIX        Prefix for passwords
-  -s SUFFIX, --suffix SUFFIX        Suffix for passwords
-  -v, --verbose                     Increase verbosity
-  -f FILE, --file FILE              SipCrack format file with SIP Digest hashes
-  -charset CHARSET                  Charset for bruteforce (default: printable)
-  -min MIN, --min_length MIN        Min length for bruteforce (default: 1)
-  -max MAX, --max_length MAX        Max length for bruteforce (default: 8)
+Other options:
+  -p PREFIX         Prefix for passwords
+  -s SUFIX          Suffix for passwords
+  -h, --help        Show this help
 
 Bruteforce charsets
 -------------------
-ascii_letters             # The ascii_lowercase and ascii_uppercase constants
+alphabet=ascii_letters    # The ascii_lowercase and ascii_uppercase constants
 alphabet=ascii_lowercase  # The lowercase letters: abcdefghijklmnopqrstuvwxyz
 alphabet=ascii_uppercase  # The uppercase letters: ABCDEFGHIJKLMNOPQRSTUVWXYZ
 alphabet=digits           # The string: 0123456789
@@ -42,17 +34,13 @@ alphabet=punctuation      # String of ASCII characters: !"#$%&'()*+,-./:;<=>?@[\
 alphabet=printable        # Combination of digits, ascii_letters, punctuation, and whitespace
 alphabet=whitespace       # This includes the characters space, tab, linefeed, return, formfeed, and vertical tab
 alphabet=0123456789abcdef # Custom alphabet
-
-SIP Digest Crack is a tool to crack the digest authentications within the SIP protocol.
 ```
 
 # Example #
 ```
-$ python3 sipcrack.py -f data.txt -w wordlist/rockyou.txt
-
+$ sippts dcrack -f data.txt -w wordlist/rockyou.txt
 
 Press Ctrl+C to stop
-
 
 [!] Using wordlist: wordlist/rockyou.txt
 [!] Hashes file: data.txt
