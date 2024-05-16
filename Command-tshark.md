@@ -1,45 +1,30 @@
 # Usage #
 ```
-$ python3 siptshark.py -h
+$ sippts tshark -h
 
-usage: siptshark.py [-h] -f FILE [-filter FILTER] [-rtp_extract] [-rport RTPPORT] [-o OFILE]
+Target:
+  -f FILE         PCAP file to analyze
+  -filter FILTER  Filter data to show
 
+RTP:
+  -o FILE         Save RTP streams into a PCAP file
+  -rtp_extract    Extract RTP streams. Ex: -rtp_extract -r 1210 -o rtp.pcap
+  -r PORT         RTP port to extract streams
 
-████████╗░██████╗██╗░░██╗░█████╗░██████╗░██╗░░██╗
-╚══██╔══╝██╔════╝██║░░██║██╔══██╗██╔══██╗██║░██╔╝
-░░░██║░░░╚█████╗░███████║███████║██████╔╝█████═╝░
-░░░██║░░░░╚═══██╗██╔══██║██╔══██║██╔══██╗██╔═██╗░
-░░░██║░░░██████╔╝██║░░██║██║░░██║██║░░██║██║░╚██╗
-░░░╚═╝░░░╚═════╝░╚═╝░░╚═╝╚═╝░░╚═╝╚═╝░░╚═╝╚═╝░░╚═╝
-
-    █▀█ █▀▀ █▀█ █▀▀ █░░ █░█ ▀▄▀
-BY  █▀▀ ██▄ █▀▀ ██▄ █▄▄ █▄█ █░█
-
- -= TShark filters =-
-
-optional arguments:
-  -h, --help                     show this help message and exit
-  -f FILE, --file FILE           PCAP file to analyze
-  -filter FILTER                 Filter data to show
-  -rtp_extract                   Extract RTP streams. Ex: --rtp_extract -p 1210 -o rtp.pcap
-  -rport RTPPORT                 RTP port to extract streams
-  -o OFILE, --output-file OFILE  Save RTP streams into a PCAP file
-
+Other options:
+  -nocolor        Show result without colors
+  -h, --help      Show this help
 
 Filters:
 -------
 stats               SIP packet statistics
-dialogs             Show all SIP dialogs
 auth                Show auth digest
 messages            Show all SIP messages
+frame <id>          Show a SIP message filtering by frame number
 method <method>     Filter frames by method: register, invite, ...
 callids             Show all call-ID
 callid <cid>        Filter by call-ID
-frame <id>          Show a SIP message filtering by frame number
 rtp                 Show all RTP streams
-
-
-PCAP manipulation with TShark.
 ```
 
 # Examples #
@@ -54,7 +39,7 @@ Authorization: Digest username="test202", realm="10.0.0.1", nonce="XhXEyF4Vw5yha
 ```
 
 ```
-$ python3 siptshark.py -f captura3.pcap -filter rtp
+$ sippts tshark -f captura3.pcap -filter rtp
 
 Captured RTP streams:
 
@@ -66,7 +51,7 @@ Captured RTP streams:
 ```
 
 ```
-$ python3 siptshark.py -f captura3.pcap -filter stats
+$ sippts tshark -f captura3.pcap -filter stats
 
 Dialog statistics:
 
