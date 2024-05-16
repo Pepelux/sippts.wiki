@@ -1,9 +1,9 @@
-Scan is a very fast scanner for SIP services over UDP, TCP or TLS. It uses multithread and can scan large ranges of networks.
+_SIPPTS scan_ is a very fast scanner for SIP services over UDP, TCP or TLS. It uses multithread and can scan large ranges of networks.
 
 # Features #
-Scan works sending and waiting well-formed SIP packages. It is posible to scan several IP addresses or network ranges, over UDP, TCP or TLS.
+_Scan_ works sending and waiting well-formed SIP packages. It is posible to scan several IP addresses or network ranges, over UDP, TCP or TLS.
 
-Scan allows us to:
+_Scan_ allows us to:
   * Identify PBX servers and SIP devices (SIP proxy, PBX, phone, gateway, SBC, etc).
   * Connection via UDP, TCP or TLS protocol.
   * Test over UDP, TCP and TLS at the same time.
@@ -22,47 +22,41 @@ Scan allows us to:
 ```
 $ sippts scan -h
 
-☎️  SIPPTS BY 🅿 🅴 🅿 🅴 🅻 🆄 🆇
+Target:
+  -i IP|HOST          Host/IP address/network (ex: mysipserver.com | 192.168.0.10 | 192.168.0.0/24)
+  -f FILE             File with several IPs or network ranges
+  -r REMOTE_PORT      Ports to scan. Ex: 5060 | 5070,5080 | 5060-5080 | 5060,5062,5070-5080 | ALL for 1-65536 (default: 5060)
+  -p PROTOCOL         Protocol: udp|tcp|tls|all (default: udp)
+  -proxy IP:PORT      Use an outbound proxy (ex: 192.168.1.1 or 192.168.1.1:5070)
 
-█████████████████████████████████████████████
-█─▄▄▄▄█▄─▄█▄─▄▄─███─▄▄▄▄█─▄▄▄─██▀▄─██▄─▀█▄─▄█
-█▄▄▄▄─██─███─▄▄▄███▄▄▄▄─█─███▀██─▀─███─█▄▀─██
-▀▄▄▄▄▄▀▄▄▄▀▄▄▄▀▀▀▀▀▄▄▄▄▄▀▄▄▄▄▄▀▄▄▀▄▄▀▄▄▄▀▀▄▄▀
+Headers:
+  -m METHOD           Method used to scan: options, invite, register (default: options)
+  -d DOMAIN           SIP Domain or IP address. Ex: my.sipserver.com (default: target IP address)
+  -cd CONTACT_DOMAIN  Domain or IP address for Contact header. Ex: 10.0.1.2
+  -fn FROM_NAME       From Name. Ex: Bob
+  -fu FROM_USER       From User (default: 100)
+  -fd FROM_DOMAIN     From Domain. Ex: 10.0.0.1
+  -tn TO_NAME         To Name. Ex: Alice
+  -tu TO_USER         To User (default: 100)
+  -td TO_DOMAIN       To Domain. Ex: 10.0.0.1
+  -ua USER_AGENT      User-Agent header (default: pplsip)
+  -ppi PPI            P-Preferred-Identity
+  -pai PAI            P-Asserted-Identity
 
-💾 https://github.com/Pepelux/sippts
-🐦 https://twitter.com/pepeluxx
+Log:
+  -v                  Increase verbosity
+  -vv                 Increase more verbosity
+  -nocolor            Show result without colors
+  -o FILE             Save data into a log file
+  -cve                Show possible CVEs
 
- -= Fast SIP scanner =-
-
-options:
-  -h, --help                                      show this help message and exit
-  -i IPADDR, --ip IPADDR                          Host/IP address/network (ex: mysipserver.com | 192.168.0.10 | 192.168.0.0/24)
-  -r REMOTE_PORT, --remote_port REMOTE_PORT       Ports to scan. Ex: 5060 | 5070,5080 | 5060-5080 | 5060,5062,5070-5080 | ALL for 1-65536 (default: 5060)
-  -p PROTO, --proto PROTO                         Protocol: udp|tcp|tls|all (default: udp)
-  -m METHOD, --method METHOD                      Method used to scan: options, invite, register (default: options)
-  -d DOMAIN, --domain DOMAIN                      SIP Domain or IP address. Ex: my.sipserver.com (default: target IP address)
-  -cd CONTACT_DOMAIN, --contact_domain CONTACT_DOMAIN
-                                                  Domain or IP address for Contact header. Ex: 10.0.1.2
-  -fn FROM_NAME, --from_name FROM_NAME            From Name. Ex: Bob
-  -fu FROM_USER, --from_user FROM_USER            From User (default: 100)
-  -fd FROM_DOMAIN, --from_domain FROM_DOMAIN      From Domain. Ex: 10.0.0.1
-  -tn TO_NAME, --to_name TO_NAME                  To Name. Ex: Alice
-  -tu TO_USER, --to_user TO_USER                  To User (default: 100)
-  -td TO_DOMAIN, --to_domain TO_DOMAIN            To Domain. Ex: 10.0.0.1
-  -ua USER_AGENT, --user_agent USER_AGENT         User-Agent header (default: pplsip)
-  -th THREADS, --threads THREADS                  Number of threads (default: 200)
-  -ping                                           Ping host before scan
-  -v, --verbose                                   Increase verbosity
-  -vv, --more_verbose                             Increase more verbosity
-  -f FILE, --file FILE                            File with several IPs or network ranges
-  -nocolor                                        Show result without colors
-  -o OFILE, --output_file OFILE                   Save data into a log file
-  -fp                                             Try to fingerprinting
-  -random                                         Randomize target hosts
-
-
-Fast SIP scanner using multithread. Scan can check several IPs and port ranges. It works with
-UDP, TCP and TLS protocols.
+Other options:
+  -th THREADS         Number of threads (default: 200)
+  -ping               Ping host before scan
+  -fp                 Try to fingerprinting
+  -random             Randomize target hosts
+  -local-ip IP        Set local IP address (by default try to get it)
+  -h, --help          Show this help```
 ```
 
   * To search SIP services on a simple IP address, for example 192.168.0.1 port 5060 (using OPTIONS method).
