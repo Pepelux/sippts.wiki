@@ -56,7 +56,7 @@ Other options:
   -fp                 Try to fingerprinting
   -random             Randomize target hosts
   -local-ip IP        Set local IP address (by default try to get it)
-  -h, --help          Show this help```
+  -h, --help          Show this help
 ```
 
   * To search SIP services on a simple IP address, for example 192.168.0.1 port 5060 (using OPTIONS method).
