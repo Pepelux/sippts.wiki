@@ -60,7 +60,7 @@ Other options:
 
 # Example #
 ```
-$ sipptss leak -i 192.168.2.235
+$ sippts leak -i 192.168.2.235
 
 [!] Target: 192.168.2.235:5060/UDP
 [!] Caller: 100
