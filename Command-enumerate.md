@@ -1,4 +1,4 @@
-_SIPPTS enumerate_ available methods of a SIP service/server.
+_SIPPTS enumerate_ checks the available methods of a SIP service/server.
 
 # Usage #
 ```
