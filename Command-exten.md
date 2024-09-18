@@ -1,4 +1,4 @@
-_SIPPTS exten_ identifies extensions on a SIP server. Sipexten can check large network and port ranges.
+_SIPPTS exten_ identifies extensions on a SIP server. Exten module can check large network and port ranges.
 
 # Features #
 _Exten_ allows us to:
