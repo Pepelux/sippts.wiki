@@ -10,8 +10,6 @@ _Exten_ allows us to:
   * It tells you if the extension line requires authentication or not.
   * Analyze responses using verbose mode.
   * Allow us to customize the UserAgent.
-  * It is possible to save all operations into a database.
-  * It is possible to run it in silent mode.
 
 # Usage #
 ```
